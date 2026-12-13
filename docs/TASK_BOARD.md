@@ -193,7 +193,7 @@ The following documents must be aligned with the approved standalone white-label
 | ARC-22  | docs/TASK_BOARD.md               | DRAFT READY |
 | ARC-23  | docs/HANDOFF.md                  | COMPLETED   |
 | ARC-24  | docs/AI_PROMPT_LIBRARY.md        | COMPLETED   |
-| ARC-25  | docs/ReadMeFirst.md              | DRAFT READY |
+| ARC-25  | docs/ReadMeFirst.md              | COMPLETED   |
 | ARC-26  | README.md                        | NEXT        |
 | ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | PENDING     |
 
@@ -230,9 +230,6 @@ Remaining documentation must be reconstructed in the following order:
 
 1. README.md
 2. docs/WORKFLOW_TEST_PROMPT.md
-3. ReadMeFirst.md
-4. README.md
-5. WORKFLOW_TEST_PROMPT.md
 
 After reconstruction:
 
@@ -922,56 +919,79 @@ An implementation task is completed when:
 
 ---
 
-## 13. Recommended Next Task
+## 13. AI Starting Requirements
 
-Task Identifier:
+Before undertaking major DSMS work, read:
 
-ARC-26
+- docs/ReadMeFirst.md
+- docs/AI_MEMORY.md
+- docs/AI_DEVELOPMENT_BLUEPRINT.md
+- docs/ARCHITECTURE_NOTES.md
+- docs/HANDOFF.md
+- docs/TASK_BOARD.md
 
-Task:
+Use the Master Boot Prompt stored in:
 
-Reconstruct README.md.
+- docs/AI_PROMPT_LIBRARY.md
 
-Objective:
+Confirm:
 
-Update the root repository README to accurately describe DSMS as a standalone, configurable, white-label Driving School Management System operating under Architecture Version 2.0.
+- current architecture version
+- current development phase
+- current task
+- completed dependencies
+- outstanding decisions
+- verified repository state
 
-The updated README should include:
+If required information is unavailable, request it rather than inventing project details.
 
-- project identity
-- product overview
-- business objectives
-- approved technical stack
-- standalone deployment model
-- independent database architecture
-- reusable master codebase strategy
-- application workspaces
-- application roles
-- white-label branding capabilities
-- development status
-- documentation references
-- developer onboarding instructions
-- AI-assisted development methodology
+During Architecture Version 2.0 reconstruction, identify conflicting legacy instructions before proceeding.
 
-The README must not describe DSMS as a centralized multi-tenant SaaS platform.
+---
 
-Do not present planned features as completed functionality.
+## 14. Current Phase
 
-Do not provide unverified installation instructions.
+Phase:
 
-Completion requirements:
+Phase 2 – Architecture Version 2.0 Reconstruction
 
-- replacement README prepared
-- content reviewed
-- Architecture Version 2.0 alignment confirmed
-- relevant documentation references verified
-- TASK_BOARD.md updated
-- HANDOFF.md updated where required
-- repository changes reviewed and committed
+Status:
 
-After completion, proceed to:
+IN PROGRESS
 
-ARC-27 – Reconstruct docs/WORKFLOW_TEST_PROMPT.md.
+Architecture:
+
+Standalone, configurable, white-label Laravel 12 modular monolith.
+
+Current objectives:
+
+- complete documentation reconstruction
+- remove obsolete multi-tenant instructions
+- establish consistent Architecture Version 2.0 project context
+- preserve valid foundation work
+- prepare for detailed authorization architecture
+
+Current documentation progress:
+
+- AI_MEMORY.md – replacement draft prepared
+- AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
+- ARCHITECTURE_NOTES.md – replacement draft prepared
+- TASK_BOARD.md – replacement prepared and under maintenance
+- HANDOFF.md – completed and committed
+- AI_PROMPT_LIBRARY.md – completed and committed
+- ReadMeFirst.md – completed and committed
+- README.md – next
+- WORKFLOW_TEST_PROMPT.md – pending
+
+Immediate next task:
+
+ARC-26 – Reconstruct README.md.
+
+Next major development phase:
+
+Phase 3 – Authorization Architecture.
+
+No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 
 ---
 
