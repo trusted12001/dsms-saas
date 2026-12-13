@@ -1,112 +1,521 @@
 # DSMS – Driving School Management System
 
-DSMS is a multi-tenant SaaS platform built with Laravel 12, designed to help driving schools manage their daily operations in real time.
+![Architecture](https://img.shields.io/badge/Architecture-V2.0-blue)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20)
+![Database](https://img.shields.io/badge/Database-MySQL-4479A1)
+![Frontend](https://img.shields.io/badge/Frontend-Blade-orange)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Deployment](https://img.shields.io/badge/Deployment-Standalone-green)
+
+DSMS is a standalone, configurable, white-label Driving School Management System built with Laravel 12.
+
+It is designed to help driving schools manage their operational, commercial, administrative, and financial activities through a unified business management application.
+
+DSMS follows a reusable master codebase strategy, allowing individual driving schools to operate independent installations with their own databases, users, configuration, and organization branding.
 
 ---
 
-## 🚀 Overview
+## 🚀 Product Overview
 
-DSMS enables driving schools to manage:
+DSMS aims to provide driving schools with a centralized view of their daily business activities within their own independent application installation.
 
-- students
-- instructors
+The system is designed to support:
+
+- student management
+- instructor management
+- vehicle management
+- branch management
 - lesson scheduling
-- payments and transactions
-- sales and accounts
-- reports and business performance
+- lesson attendance
+- student progress tracking
+- driving test management
+- enquiries and sales
+- lesson bookings
+- payments and receipts
+- invoices and outstanding balances
+- expense management
+- operational reporting
+- financial reporting
+- business administration
 
-Each driving school operates as an independent tenant within the platform.
+These capabilities represent the intended product scope.
 
----
-
-## 🧱 Architecture
-
-- Laravel 12
-- Blade templates
-- MySQL
-- Multi-tenant SaaS architecture
-
-### Workspaces
-
-- **Super Admin** → platform owner
-- **Tenant Workspace** → individual driving schools
-
-### Tenant Roles
-
-- Business Owner
-- Manager
-- Sales
-- Accounts
+Individual features will be implemented incrementally according to approved requirements and the project development roadmap.
 
 ---
 
-## 🎯 Project Goal
+## 🎯 Project Vision
 
-To provide a real-time operational and financial management system for driving schools, ensuring full visibility into business activities as they happen.
+To provide driving schools with a reliable, secure, and maintainable business management system that delivers accurate operational and financial visibility.
+
+DSMS aims to reduce administrative complexity, improve business accountability, and support informed decision-making.
+
+### Core Objectives
+
+- simplify driving school administration
+- improve student and instructor management
+- streamline lesson scheduling
+- improve financial accuracy
+- maintain traceable business transactions
+- support effective business reporting
+- enforce appropriate access controls
+- provide consistent organization branding
+- support independent software installations
+- maintain one reusable software product
+
+---
+
+## 🧱 Technical Stack
+
+| Technology                | Purpose                                |
+| ------------------------- | -------------------------------------- |
+| PHP                       | Server-side programming                |
+| Laravel 12                | Application framework                  |
+| MySQL                     | Relational database                    |
+| Blade                     | Server-rendered application interfaces |
+| Spatie Laravel Permission | Role and permission management         |
+| Git                       | Version control                        |
+| GitHub                    | Repository hosting and collaboration   |
+
+The final frontend styling framework and additional technical dependencies will be selected through the approved architectural decision process.
+
+---
+
+## 🏗️ Application Architecture
+
+DSMS operates under Architecture Version 2.0.
+
+The approved architecture is a standalone, configurable, white-label Laravel modular monolith.
+
+### Architectural Principles
+
+- one reusable master codebase
+- independent installation per driving school
+- independent MySQL database per installation
+- independent application configuration
+- configuration-driven organization branding
+- modular application structure
+- role-based authorization
+- server-side access control
+- financial integrity
+- auditability
+- controlled software updates
+
+DSMS is not a centralized multi-tenant SaaS platform.
+
+The previous multi-tenant architectural direction has been superseded.
+
+Detailed architectural decisions are maintained in:
+
+[Architecture Notes](docs/ARCHITECTURE_NOTES.md)
+
+---
+
+## 🌐 Deployment Model
+
+Each driving school operates its own independent DSMS installation.
+
+Each installation maintains its own:
+
+- hosting environment
+- application domain or URL
+- MySQL database
+- application users
+- business records
+- financial records
+- organization configuration
+- branding
+- uploaded files
+- application secrets
+
+All installations are intended to originate from the same reusable master codebase.
+
+```mermaid
+flowchart TD
+    A[DSMS Master Codebase]
+
+    A --> B[Driving School A Installation]
+    A --> C[Driving School B Installation]
+    A --> D[Driving School C Installation]
+
+    B --> E[(Independent Database A)]
+    C --> F[(Independent Database B)]
+    D --> G[(Independent Database C)]
+
+    B --> H[School A Branding and Configuration]
+    C --> I[School B Branding and Configuration]
+    D --> J[School C Branding and Configuration]
+```
+
+The diagram illustrates the approved deployment architecture, not a claim that these installations already exist.
+
+Independent installations do not share a centralized business database.
+
+Organization-specific customization should be achieved through configuration rather than unnecessary source code forks.
+
+---
+
+## 🎨 White-Label Branding
+
+DSMS is designed to support configurable organization branding.
+
+Protected branding settings include:
+
+- organization name
+- organization logo
+- selected application colour theme
+
+These protected settings are managed by authorized Developers through the application.
+
+### Initial Theme Options
+
+| Theme              | Design direction                     |
+| ------------------ | ------------------------------------ |
+| Corporate Blue     | Professional corporate appearance    |
+| Emerald Green      | Clean and modern business appearance |
+| Royal Purple       | Distinctive professional appearance  |
+| Slate Professional | Neutral and understated appearance   |
+
+All themes are intended to share the same application layouts, navigation, components, and functionality.
+
+Detailed colour palettes and theme implementation mechanisms remain subject to architectural approval.
+
+Organization branding and installation-specific configuration must be preserved during software updates.
+
+---
+
+## 🖥️ Application Workspaces
+
+DSMS is designed around three application workspaces.
+
+| Workspace      | Route prefix   | Purpose                                        |
+| -------------- | -------------- | ---------------------------------------------- |
+| Developer      | `/developer`   | Protected technical configuration and branding |
+| Administration | `/super-admin` | Local application administration               |
+| Business       | `/app`         | Driving school business operations             |
+
+Workspace access must follow the approved authorization architecture.
+
+The detailed access rules and implementation remain subject to the Roles and Permissions Matrix.
+
+---
+
+## 👥 Application Roles
+
+DSMS has six approved application roles.
+
+| Role           | Primary responsibility                                          |
+| -------------- | --------------------------------------------------------------- |
+| Developer      | Protected configuration and technical administration            |
+| Super Admin    | Local application administration and authorized user management |
+| Business Owner | Business oversight and financial visibility                     |
+| Manager        | Operational management                                          |
+| Sales          | Enquiries, student registration, sales, and bookings            |
+| Accounts       | Payments, receipts, expenses, and financial reporting           |
+
+These responsibilities describe the approved high-level role direction.
+
+Detailed permissions, action restrictions, record-level access, and branch-related authorization will be defined through the authorization architecture.
+
+Privileged roles do not automatically receive unrestricted access to business or financial records.
+
+Super Admin must not be permitted to assign Developer privileges or modify Developer-only branding.
+
+---
+
+## 📦 Planned Business Modules
+
+### Core Application
+
+- authentication
+- user management
+- roles and permissions
+- organization configuration
+- white-label branding
+- application settings
+- audit logging
+
+### Driving School Operations
+
+- student management
+- instructor management
+- vehicle management
+- branch management
+- lesson management
+- scheduling
+- attendance
+- student progress
+- driving tests
+
+### Commercial and Financial Management
+
+- enquiries
+- sales
+- bookings
+- payments
+- receipts
+- invoices
+- outstanding balances
+- expenses
+- approved refunds and reversals
+- transaction records
+
+### Reporting and Analytics
+
+- operational dashboards
+- student progress reports
+- instructor activity reports
+- lesson reports
+- sales reports
+- payment reports
+- expense reports
+- financial summaries
+- branch-level reporting where applicable
+
+### Technical Administration
+
+- installation configuration
+- protected branding
+- software version management
+- deployment procedures
+- backup and recovery
+- controlled software updates
+
+The modules listed above represent planned product capabilities.
+
+Detailed scope, implementation priorities, and acceptance requirements are maintained in the project documentation.
+
+---
+
+## 💰 Financial Integrity
+
+DSMS is designed as a business-critical application.
+
+Financial operations must be:
+
+- accurate
+- consistent
+- traceable
+- auditable
+- protected against unauthorized modification
+- protected against duplicate processing
+
+Finalized financial records must not be silently modified or deleted.
+
+Financial corrections must follow approved cancellation, refund, reversal, or adjustment procedures.
+
+Database transactions and appropriate fixed-precision monetary representations must be used where applicable.
+
+Committed transactions should be reflected in relevant business views without unnecessary delay.
+
+Financial integrity requirements apply regardless of application role.
+
+---
+
+## 🔐 Security and Data Protection
+
+Security is a fundamental architectural requirement.
+
+DSMS development prioritizes:
+
+- secure authentication
+- least-privilege authorization
+- server-side permission enforcement
+- record-level access control
+- privilege escalation prevention
+- input validation
+- secure file handling
+- protection of application secrets
+- auditability
+- financial data protection
+- backup and recovery
+
+Each installation maintains independent business data and application configuration.
+
+Application-level authorization does not replace appropriate hosting, server, and database security.
 
 ---
 
 ## 🤖 AI-Assisted Development
 
-This project uses structured AI-assisted development.
+DSMS uses a structured, documentation-driven, AI-assisted development methodology.
 
-Before working on the system, read:
-docs/AI_MEMORY.md
-docs/AI_DEVELOPMENT_BLUEPRINT.md
-docs/HANDOFF.md
-docs/TASK_BOARD.md
-docs/ARCHITECTURE_NOTES.md
-docs/AI_PROMPT_LIBRARY.md
+AI assistants support:
 
+- architecture evaluation
+- feature design
+- database design
+- authorization design
+- financial workflow design
+- implementation planning
+- debugging
+- code review
+- testing
+- documentation
+- development continuity
+
+AI operates in consultant mode.
+
+Significant architectural decisions must be reviewed and approved before production implementation.
+
+AI-generated changes must be reviewed and verified by developers.
+
+Before starting an AI-assisted development session, use the Master Boot Prompt in:
+
+[AI Prompt Library](docs/AI_PROMPT_LIBRARY.md)
 
 ---
 
 ## 🧭 Getting Started
 
-1. Clone the repository
-2. Install dependencies
-3. Set up environment variables
-4. Run migrations (when available)
+DSMS is currently under active architectural design and development.
+
+Developers joining the project should begin with:
+
+[Read Me First](docs/ReadMeFirst.md)
+
+### Repository Onboarding
+
+1. Obtain authorized access to the project repository.
+2. Clone the repository using the current repository URL.
+3. Verify the local Git branch and repository state.
+4. Review the approved project documentation.
+5. Identify the current development phase.
+6. Identify the next verified Task Board task.
+7. Review applicable architectural decisions.
+8. Follow the documented development workflow.
+
+Do not begin production feature implementation without reviewing the applicable architecture and approved requirements.
+
+Detailed application installation, environment configuration, database migration, account provisioning, and deployment instructions will be documented as the relevant architecture and implementation tasks are completed.
 
 ---
 
-## 📌 Current Status
+## 📖 Project Documentation
 
-Project is in the **architecture design phase**.
+Detailed project documentation is maintained in the `/docs` directory.
 
-Core focus:
+| Document                                                        | Description                                               |
+| --------------------------------------------------------------- | --------------------------------------------------------- |
+| [ReadMeFirst.md](docs/ReadMeFirst.md)                           | Developer and AI onboarding guide                         |
+| [AI_MEMORY.md](docs/AI_MEMORY.md)                               | Essential project context and development principles      |
+| [AI_DEVELOPMENT_BLUEPRINT.md](docs/AI_DEVELOPMENT_BLUEPRINT.md) | Development strategy and architectural blueprint          |
+| [ARCHITECTURE_NOTES.md](docs/ARCHITECTURE_NOTES.md)             | Approved architectural decisions and constraints          |
+| [TASK_BOARD.md](docs/TASK_BOARD.md)                             | Development tasks, priorities, dependencies, and progress |
+| [HANDOFF.md](docs/HANDOFF.md)                                   | Current development position and continuation guidance    |
+| [AI_PROMPT_LIBRARY.md](docs/AI_PROMPT_LIBRARY.md)               | Reusable AI development prompts                           |
+| [WORKFLOW_TEST_PROMPT.md](docs/WORKFLOW_TEST_PROMPT.md)         | AI workflow and project understanding validation          |
 
-- tenant architecture
-- role and permission design
-- database planning
+The current development phase and next verified task must always be obtained from the Task Board and Handoff documents.
 
 ---
 
-## 📖 Documentation
+## 🗺️ Development Roadmap
 
-All detailed documentation is located in the `/docs` folder.
+DSMS development follows a structured roadmap.
+
+| Phase | Development area                        |
+| ----- | --------------------------------------- |
+| 1     | Project Foundation                      |
+| 2     | Architecture Version 2.0 Reconstruction |
+| 3     | Authorization Architecture              |
+| 4     | Database Architecture                   |
+| 5     | Installation and Branding Architecture  |
+| 6     | Authentication and Core Implementation  |
+| 7     | Business Operations Modules             |
+| 8     | Financial System                        |
+| 9     | Reporting and Analytics                 |
+| 10    | Deployment, Updates, and Security       |
+
+Detailed task identifiers, progress, dependencies, and completion requirements are maintained in:
+
+[Project Task Board](docs/TASK_BOARD.md)
+
+The roadmap describes the intended development sequence and does not indicate that all phases have been completed.
 
 ---
 
-## ⚠️ Important Note
+## 📌 Development Status
 
-This is a structured, architecture-first project.
+**Status: Active development**
 
-- do not jump into coding without understanding the system
-- always follow the documentation
-- maintain tenant isolation at all times
+**Architecture: Version 2.0**
+
+DSMS is following an architecture-first development approach.
+
+The standalone white-label architectural direction has been approved.
+
+Detailed authorization, database, branding, financial, installation, and deployment requirements are being developed through the documented project roadmap.
+
+Planned capabilities must not be interpreted as completed or production-ready functionality.
+
+For current progress, consult:
+
+- [Task Board](docs/TASK_BOARD.md)
+- [Development Handoff](docs/HANDOFF.md)
 
 ---
 
 ## 🧠 Development Approach
 
-- incremental development
-- strong documentation
-- AI-assisted collaboration
-- SaaS-first architecture
+DSMS development is guided by the following principles:
+
+- architecture-first development
+- modular application design
+- incremental implementation
+- configuration-driven customization
+- financial integrity
+- secure authorization
+- comprehensive documentation
+- controlled AI-assisted development
+- testing and verification
+- effective developer collaboration
+- maintainability
+- long-term product consistency
+
+The project prioritizes stable, maintainable solutions over unnecessary complexity.
+
+---
+
+## 🤝 Developer Collaboration
+
+Developers working on DSMS are expected to:
+
+1. Review the current repository state.
+2. Read the relevant project documentation.
+3. Identify the approved development task.
+4. Respect architectural and module boundaries.
+5. Discuss significant changes before implementation.
+6. Implement changes incrementally.
+7. Test and verify completed work.
+8. Update relevant documentation.
+9. Review Git changes before committing.
+10. Maintain accurate development handoffs.
+
+The developer onboarding and collaboration workflow is documented in:
+
+[Read Me First](docs/ReadMeFirst.md)
 
 ---
 
 ## 📄 License
 
-(To be defined)
+The software licensing, distribution, ownership, and commercial usage arrangements are yet to be finalized.
+
+The availability of this repository does not, by itself, grant permission to use, modify, redistribute, or commercially deploy the software.
+
+Formal licensing terms will be documented following approval.
+
+---
+
+## 💡 Guiding Principle
+
+> One reusable software product. Multiple independent installations. Consistent functionality. Configurable identity.
+
+DSMS is designed to deliver reliable driving school management through disciplined architecture, secure development, accurate business data, and maintainable software.
+
+---
+
+**DSMS – Driving School Management System**
+
+Standalone · Configurable · White-Label · Business-Focused

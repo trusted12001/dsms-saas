@@ -194,8 +194,8 @@ The following documents must be aligned with the approved standalone white-label
 | ARC-23  | docs/HANDOFF.md                  | COMPLETED   |
 | ARC-24  | docs/AI_PROMPT_LIBRARY.md        | COMPLETED   |
 | ARC-25  | docs/ReadMeFirst.md              | COMPLETED   |
-| ARC-26  | README.md                        | NEXT        |
-| ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | PENDING     |
+| ARC-26  | README.md                        | DRAFT READY |
+| ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | NEXT        |
 
 Additional reconstruction tasks:
 
@@ -224,12 +224,11 @@ Document statuses must be updated when these requirements are verified.
 
 Immediate next task:
 
-ARC-26 – Reconstruct README.md.
+ARC-27 – Reconstruct docs/WORKFLOW_TEST_PROMPT.md.
 
 Remaining documentation must be reconstructed in the following order:
 
-1. README.md
-2. docs/WORKFLOW_TEST_PROMPT.md
+1. docs/WORKFLOW_TEST_PROMPT.md
 
 After reconstruction:
 
@@ -976,16 +975,16 @@ Current documentation progress:
 - AI_MEMORY.md – replacement draft prepared
 - AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
 - ARCHITECTURE_NOTES.md – replacement draft prepared
-- TASK_BOARD.md – replacement prepared and under maintenance
-- HANDOFF.md – completed and committed
+- TASK_BOARD.md – verified and under maintenance
+- HANDOFF.md – completed and committed; synchronization deferred to ARC-28
 - AI_PROMPT_LIBRARY.md – completed and committed
 - ReadMeFirst.md – completed and committed
-- README.md – next
-- WORKFLOW_TEST_PROMPT.md – pending
+- README.md – replacement draft prepared
+- WORKFLOW_TEST_PROMPT.md – next
 
 Immediate next task:
 
-ARC-26 – Reconstruct README.md.
+ARC-27 – Reconstruct docs/WORKFLOW_TEST_PROMPT.md.
 
 Next major development phase:
 
