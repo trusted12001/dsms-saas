@@ -1,399 +1,1019 @@
 # DSMS Task Board
 
-Version: 1.0
-Status: Initial Planning Roadmap
-Last Updated: 28 March 2026
+Version: 2.0
+Status: Active – Architecture Reconstruction
+Last Updated: 10 December 2026
+Project: DSMS – Driving School Management System
 
 ---
 
 ## 1. Task Board Philosophy
 
-Tasks are grouped into these categories:
+This document is the authoritative record of DSMS development tasks, priorities, progress, and outstanding decisions.
+
+Tasks are grouped into the following categories:
 
 - Completed
 - In Progress
 - Next
 - Planned
 - Blocked / Needs Decision
+- Superseded / Retired
 
-This keeps development organized and prevents confusion.
+The Task Board must remain consistent with:
 
----
+- AI_MEMORY.md
+- AI_DEVELOPMENT_BLUEPRINT.md
+- ARCHITECTURE_NOTES.md
+- HANDOFF.md
 
-## 2. Completed
+Architecture Version 2.0 supersedes the original multi-tenant SaaS architecture.
 
-### Project Foundation
+Previously completed work must not be discarded unnecessarily.
 
-Status: Complete 8th April 2026
-
-Items completed:
-
-- Defined project identity (DSMS – Driving School Management System)
-- Defined SaaS multi-tenant direction
-- Defined Super Admin and Tenant workspace model
-- Defined tenant roles:
-  - Business Owner
-  - Manager
-  - Sales
-  - Accounts
-- Defined real-time transaction goal
-- Selected Laravel 12 as core framework
+However, completed architectural decisions that conflict with Version 2.0 must be formally superseded.
 
 ---
 
-### AI Collaboration System
+## 2. Task Status Convention
 
-Status: Complete 8th April 2026
+The following status markers are used:
 
-Items completed:
+- [x] Completed
+- [ ] Pending
 
-- Created AI_DEVELOPMENT_BLUEPRINT.md
-- Created AI_MEMORY.md
-- Created HANDOFF.md
-- Created ReadMeFirst.md
-- Created TASK_BOARD.md
-- Created ARCHITECTURE_NOTES.md
-- Created AI_PROMPT_LIBRARY.md
-- Created WORKFLOW_TEST_PROMPT.md
+Additional task statuses:
 
----
+- IN PROGRESS
+- DRAFT READY
+- NEXT
+- BLOCKED
+- NEEDS DECISION
+- SUPERSEDED
+- RETIRED
 
-### AI Workflow Standardization
+A task is considered completed only when its applicable completion requirements have been satisfied.
 
-Status: Complete 8th April 2026
+An architectural decision being approved does not mean that its implementation has been completed.
 
-Items completed:
-
-- Defined Master Boot Prompt
-- Defined Quick Boot Prompt
-- Established AI consultant-mode workflow
-- Standardized AI usage across project
+A document draft being prepared does not mean that the document has been saved, reviewed, or committed to Git.
 
 ---
 
-### Core Architecture Decisions
+## 3. Task Identification Convention
 
-Status: Complete 8th April 2026
+Tasks are identified using unique reference codes.
 
-Items completed:
+Examples:
 
-- Confirmed tenancy model (shared database, shared schema, tenant_id isolation)
-- Defined tenant vs global table classification
-- Defined tenant data ownership rules
-- Designed tenant context resolution strategy
-- Designed Super Admin support mode architecture
-- Designed workspace and route architecture
-- Designed middleware and access control architecture
-- Confirmed strict server-side tenant resolution principle
-- Confirmed no tenant_id in tenant workspace URLs
-- Confirmed Super Admin full access in support mode with auditability
+- FND-01: Project foundation task
+- ARC-01: Architecture reconstruction task
+- AUTH-01: Authorization architecture task
+- DB-01: Database architecture task
+- BRD-01: Branding and installation architecture task
+- CORE-01: Core implementation task
+- OPS-01: Operational module task
+- FIN-01: Financial module task
+- RPT-01: Reporting task
+- DEP-01: Deployment and maintenance task
 
----
+Task identifiers should remain stable once assigned.
 
-## 3. In Progress
-
-### Roles & Permissions Matrix Design
-
-Status: Active
-
-Focus areas:
-
-- define module access by role
-- define action-level permissions
-- map roles to permissions
-- identify permission groups for Spatie Laravel Permission
-- define Super Admin override behavior clearly
+New tasks may be introduced without renumbering existing tasks.
 
 ---
 
-## 4. Next
+## 4. Completed
 
-### Roles & Permissions Matrix (Critical)
+### 4.1 Project Foundation
 
-Define access levels for:
+Status: Completed
 
+Original completion date: 8 April 2026
+
+- [x] FND-01 – Define project identity: DSMS – Driving School Management System.
+- [x] FND-02 – Establish the primary business objectives.
+- [x] FND-03 – Define the real-time transaction philosophy.
+- [x] FND-04 – Select Laravel 12 as the core framework.
+- [x] FND-05 – Select MySQL as the database.
+- [x] FND-06 – Select Blade as the frontend template engine.
+- [x] FND-07 – Establish Git and GitHub as the version control direction.
+- [x] FND-08 – Establish the architecture-first development philosophy.
+
+The original SaaS product direction has been superseded by Architecture Version 2.0.
+
+---
+
+### 4.2 AI Collaboration System
+
+Status: Completed
+
+Original completion date: 8 April 2026
+
+- [x] FND-09 – Create AI_DEVELOPMENT_BLUEPRINT.md.
+- [x] FND-10 – Create AI_MEMORY.md.
+- [x] FND-11 – Create HANDOFF.md.
+- [x] FND-12 – Create ReadMeFirst.md.
+- [x] FND-13 – Create TASK_BOARD.md.
+- [x] FND-14 – Create ARCHITECTURE_NOTES.md.
+- [x] FND-15 – Create AI_PROMPT_LIBRARY.md.
+- [x] FND-16 – Create WORKFLOW_TEST_PROMPT.md.
+
+The documentation system remains valid.
+
+Individual documents require reconstruction to reflect Architecture Version 2.0.
+
+---
+
+### 4.3 AI Workflow Standardization
+
+Status: Completed
+
+Original completion date: 8 April 2026
+
+- [x] FND-17 – Define the Master Boot Prompt.
+- [x] FND-18 – Define the Quick Boot Prompt.
+- [x] FND-19 – Establish AI consultant-mode workflow.
+- [x] FND-20 – Establish documentation-driven development.
+- [x] FND-21 – Establish project handoff and continuity practices.
+- [x] FND-22 – Establish architecture approval before implementation.
+
+The workflow remains active.
+
+Prompt contents must be updated to remove superseded architectural instructions.
+
+---
+
+### 4.4 Architecture Version 2.0 Decisions
+
+Status: Approved
+
+The following architectural directions have been approved:
+
+- [x] ARC-01 – Discontinue the centralized multi-tenant SaaS model.
+- [x] ARC-02 – Adopt the standalone white-label application model.
+- [x] ARC-03 – Maintain one reusable master codebase.
+- [x] ARC-04 – Use independent hosting per driving school installation.
+- [x] ARC-05 – Use an independent MySQL database per installation.
+- [x] ARC-06 – Retain the modular Laravel monolith architecture.
+- [x] ARC-07 – Introduce the dedicated Developer role.
+- [x] ARC-08 – Redefine Super Admin as a local installation administrator.
+- [x] ARC-09 – Retain Business Owner, Manager, Sales, and Accounts roles.
+- [x] ARC-10 – Adopt three separate application workspaces.
+- [x] ARC-11 – Reserve protected branding configuration for authorized Developers.
+- [x] ARC-12 – Support four predefined colour themes.
+- [x] ARC-13 – Retain Spatie Laravel Permission.
+- [x] ARC-14 – Retain financial integrity and auditability principles.
+- [x] ARC-15 – Retain the real-time transaction philosophy.
+- [x] ARC-16 – Retire tenant_id-based isolation and tenant context resolution.
+- [x] ARC-17 – Retire the previous SaaS support mode.
+- [x] ARC-18 – Separate technical administration from unrestricted business access.
+
+These tasks represent approved architectural decisions.
+
+They do not represent completed software implementation.
+
+---
+
+## 5. In Progress
+
+### 5.1 Architecture Version 2.0 Documentation Reconstruction
+
+Status: IN PROGRESS
+
+Priority: Critical
+
+The following documents must be aligned with the approved standalone white-label architecture.
+
+| Task ID | Document                         | Status      |
+| ------- | -------------------------------- | ----------- |
+| ARC-19  | docs/AI_MEMORY.md                | DRAFT READY |
+| ARC-20  | docs/AI_DEVELOPMENT_BLUEPRINT.md | DRAFT READY |
+| ARC-21  | docs/ARCHITECTURE_NOTES.md       | DRAFT READY |
+| ARC-22  | docs/TASK_BOARD.md               | DRAFT READY |
+| ARC-23  | docs/HANDOFF.md                  | NEXT        |
+| ARC-24  | docs/AI_PROMPT_LIBRARY.md        | PENDING     |
+| ARC-25  | docs/ReadMeFirst.md              | PENDING     |
+| ARC-26  | README.md                        | PENDING     |
+| ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | PENDING     |
+
+Additional reconstruction tasks:
+
+- [ ] ARC-28 – Review all project documentation for architectural consistency.
+- [ ] ARC-29 – Identify any remaining legacy multi-tenant instructions.
+- [ ] ARC-30 – Verify repository documentation and Git status.
+- [ ] ARC-31 – Execute the revised AI workflow validation prompt.
+- [ ] ARC-32 – Confirm Architecture Version 2.0 reconstruction is complete.
+
+Completion requirements for each document:
+
+1. Prepare the complete replacement.
+2. Review the replacement.
+3. Save the replacement in the repository.
+4. Confirm consistency with Architecture Version 2.0.
+5. Update the Task Board status.
+6. Commit the approved changes to Git.
+
+Document statuses must be updated when these requirements are verified.
+
+---
+
+## 6. Next
+
+### 6.1 Complete Architecture Reconstruction
+
+Immediate next task:
+
+ARC-23 – Reconstruct docs/HANDOFF.md.
+
+Remaining documentation must be reconstructed in the following order:
+
+1. HANDOFF.md
+2. AI_PROMPT_LIBRARY.md
+3. ReadMeFirst.md
+4. README.md
+5. WORKFLOW_TEST_PROMPT.md
+
+After reconstruction:
+
+- perform a cross-document consistency review
+- verify that superseded architecture is no longer presented as active
+- validate the revised AI collaboration workflow
+- verify the repository state
+- update the Task Board
+- commit the completed reconstruction
+
+Do not resume detailed authorization design until the architecture reconstruction has been verified.
+
+---
+
+### 6.2 Roles and Permissions Matrix
+
+Status: NEXT AFTER ARCHITECTURE RECONSTRUCTION
+
+Priority: Critical
+
+The detailed Roles and Permissions Matrix must cover:
+
+- Developer
 - Super Admin
 - Business Owner
 - Manager
 - Sales
 - Accounts
 
-Map:
+The design must establish:
 
-- modules → roles
-- actions → permissions
-- restricted actions → special rules
+- workspace access
+- module access
+- action-level permissions
+- role assignment boundaries
+- protected Developer privileges
+- record-level authorization
+- financial action restrictions
+- audit access
+- branch-related access requirements
 
----
+The previous tenant-based Roles and Permissions Matrix design is superseded.
 
-### Database Design (High-Level → Detailed)
-
-Define:
-
-- full schema structure
-- table relationships
-- foreign keys
-- ownership rules
-- lifecycle-sensitive tables
-- financial traceability structure
+The revised matrix must reflect Architecture Version 2.0.
 
 ---
 
-### Implementation Preparation
+## 7. Recommended Development Roadmap
 
-Prepare for:
+The development roadmap consists of ten phases.
 
-- authentication structure
-- middleware registration plan
-- base controller patterns
-- tenant resolver implementation approach
+Each phase must satisfy its applicable completion requirements before dependent implementation work begins.
 
 ---
 
-## 5. Planned
+### Phase 1 – Project Foundation
 
-### Module Planning
+Status: COMPLETED
 
-- Student management
-- Instructor management
-- Vehicle management
-- Scheduling
-- Lesson attendance
-- Sales management
-- Accounts management
-- Receipt/invoice generation
-- Expense management
-- Reporting dashboard
-- Audit trail
+Reference:
 
-### SaaS Features
+- FND-01 through FND-22
 
-- tenant onboarding
-- subscription/package support
-- tenant settings
-- support mode
-- platform reports
+Deliverables:
 
-### UX / Interface
+- project identity
+- technology direction
+- AI collaboration documents
+- architecture decision process
+- Git workflow direction
+- development philosophy
 
-- clean admin dashboard
-- role-based navigation
-- real-time status cards
-- transaction timeline
-- mobile responsiveness
+The original foundation remains valid except where explicitly superseded.
 
 ---
 
-## 6. Blocked / Needs Decision
+### Phase 2 – Architecture Version 2.0 Reconstruction
 
-These need confirmation before implementation:
+Status: IN PROGRESS
 
-- tenancy approach
-- UI framework choice
-- branch structure
-- payment workflow design
-- invoice/receipt numbering strategy
-- whether vehicles are essential in phase 1
-- whether instructor payroll is included in phase 1
+Reference:
 
----
+- ARC-01 through ARC-32
 
-## 7. Recommended Implementation Order
+Deliverables:
 
-### Phase 1 — Foundation & Architecture (Complete)
+- approved standalone white-label architecture
+- revised project identity
+- revised development blueprint
+- revised architecture decision log
+- revised Task Board
+- revised handoff documentation
+- revised AI prompts
+- revised onboarding documentation
+- revised repository README
+- validated AI workflow
 
-1. Define project identity ✅
-2. Define AI collaboration documents ✅
-3. Confirm SaaS multi-tenant direction ✅
-4. Confirm tenancy model ✅
-5. Define tenant table ownership ✅
-6. Define tenant context resolution ✅
-7. Define support mode ✅
-8. Define workspace and route architecture ✅
-9. Define middleware and access control architecture ✅
+Completion criteria:
 
----
-
-### Phase 2 — Authorization & Access Design (Current)
-
-10. Design roles & permissions matrix
-11. Define permission groups for modules
-12. Confirm Super Admin override rules
-13. Confirm role boundaries across tenant workspace
+- all reconstruction documents reviewed and saved
+- approved decisions documented consistently
+- obsolete instructions identified and retired
+- documentation committed to Git
+- revised AI workflow successfully validated
+- next development phase confirmed
 
 ---
 
-### Phase 3 — Database & Core Setup
+### Phase 3 – Authorization Architecture
 
-14. Design full database schema
-15. Define model relationships
-16. Create migrations
-17. Seed roles and permissions
-18. Setup base models and relationships
+Status: PLANNED
 
----
+Priority: Critical
 
-### Phase 4 — Core System Setup
+#### Tasks
 
-19. Build authentication system
-20. Implement middleware layers
-21. Implement tenant context resolver
-22. Implement base controller safety patterns
-23. Establish workspace layouts
+- [ ] AUTH-01 – Define detailed responsibilities for all six roles.
+- [ ] AUTH-02 – Define workspace access boundaries.
+- [ ] AUTH-03 – Define module access by role.
+- [ ] AUTH-04 – Define action-level permissions.
+- [ ] AUTH-05 – Establish permission naming conventions.
+- [ ] AUTH-06 – Define role and permission assignment boundaries.
+- [ ] AUTH-07 – Define protected Developer privilege rules.
+- [ ] AUTH-08 – Define Super Admin privilege limitations.
+- [ ] AUTH-09 – Determine whether Super Admin requires Business Workspace access.
+- [ ] AUTH-10 – Define authorized Developer access to business records, where required.
+- [ ] AUTH-11 – Define Developer account provisioning and recovery requirements.
+- [ ] AUTH-12 – Define authentication architecture.
+- [ ] AUTH-13 – Finalize middleware and policy architecture.
+- [ ] AUTH-14 – Define record-level authorization requirements.
+- [ ] AUTH-15 – Define authorization-related audit requirements.
+- [ ] AUTH-16 – Define preliminary branch-level authorization requirements.
+- [ ] AUTH-17 – Review and approve the Roles and Permissions Matrix.
+- [ ] AUTH-18 – Document the approved authorization architecture.
 
----
+#### Completion criteria
 
-### Phase 5 — Core Tenant Modules
+- all six roles clearly defined
+- workspace access approved
+- module and action permissions mapped
+- Developer privilege escalation risks addressed
+- Super Admin boundaries approved
+- authorization architecture documented
+- remaining branch-dependent requirements identified
 
-24. Tenant dashboard
-25. Student management
-26. Instructor management
-27. Vehicle management
-28. Branch management
-
----
-
-### Phase 6 — Operations & Scheduling
-
-29. Lessons module
-30. Scheduling system
-31. Student progress tracking
-32. Driving test tracking
-
----
-
-### Phase 7 — Financial System
-
-33. Payments
-34. Receipts / invoices
-35. Expense tracking
-36. Transaction logs
-37. Financial summaries
+No authorization implementation should begin before the applicable decisions are approved.
 
 ---
 
-### Phase 8 — Reporting & Business Visibility
+### Phase 4 – Database Architecture
 
-38. Reports
-39. Dashboards
-40. Business analytics
-41. Activity visibility improvements
+Status: PLANNED
 
----
+Priority: Critical
 
-### Phase 9 — SaaS Platform Features
+#### Tasks
 
-42. Tenant onboarding
-43. Subscription / package support
-44. Platform reports
-45. Support mode UI refinement
-46. Tenant settings
+- [ ] DB-01 – Identify all core business entities.
+- [ ] DB-02 – Define business-domain table classifications.
+- [ ] DB-03 – Design branch architecture.
+- [ ] DB-04 – Define student and instructor relationships.
+- [ ] DB-05 – Define vehicle and branch relationships.
+- [ ] DB-06 – Define lesson and scheduling relationships.
+- [ ] DB-07 – Define booking and sales relationships.
+- [ ] DB-08 – Design financial transaction architecture.
+- [ ] DB-09 – Design payment and receipt relationships.
+- [ ] DB-10 – Design invoice and outstanding balance relationships.
+- [ ] DB-11 – Design expense and refund relationships.
+- [ ] DB-12 – Design financial transaction logging.
+- [ ] DB-13 – Design audit trail storage.
+- [ ] DB-14 – Define organization configuration requirements.
+- [ ] DB-15 – Define primary keys and foreign keys.
+- [ ] DB-16 – Define unique constraints and indexes.
+- [ ] DB-17 – Define financial data types.
+- [ ] DB-18 – Define record lifecycle and archival rules.
+- [ ] DB-19 – Review cross-module dependencies.
+- [ ] DB-20 – Review branch-related authorization requirements.
+- [ ] DB-21 – Produce the high-level database schema.
+- [ ] DB-22 – Produce the detailed database schema.
+- [ ] DB-23 – Review and approve the database architecture.
 
----
+#### Completion criteria
 
-### Phase 10 — Optimization & Hardening
+- core business entities identified
+- table relationships documented
+- branch architecture approved
+- financial integrity requirements addressed
+- audit requirements addressed
+- database constraints defined
+- schema reviewed and approved
 
-47. Performance improvements
-48. Security hardening
-49. Audit improvements
-50. Optional scaling refinements
+No tenant_id-based isolation architecture is required.
 
----
+Database migrations must not be created prematurely.
 
-12. Design full database schema
-13. Create migrations
-14. Seed roles and permissions
-15. Setup base models and relationships
-
----
-
-### Phase 4 — Core Tenant Modules
-
-16. Tenant dashboard
-17. Student management
-18. Instructor management
-19. Vehicle management
-
----
-
-### Phase 5 — Operations & Scheduling
-
-20. Lessons module
-21. Scheduling system
-22. Student progress tracking
-23. Driving test tracking
+Organization settings requirements will be refined during Phase 5 before the relevant migrations are implemented.
 
 ---
 
-### Phase 6 — Financial System (Critical)
+### Phase 5 – Installation and Branding Architecture
 
-24. Payments
-25. Receipts / invoices
-26. Expense tracking
-27. Transaction logs
+Status: PLANNED
+
+Priority: High
+
+#### Tasks
+
+- [ ] BRD-01 – Design independent installation workflow.
+- [ ] BRD-02 – Define supported hosting requirements.
+- [ ] BRD-03 – Define environment configuration requirements.
+- [ ] BRD-04 – Finalize Developer account provisioning mechanism.
+- [ ] BRD-05 – Define initial Super Admin provisioning.
+- [ ] BRD-06 – Design organization settings structure.
+- [ ] BRD-07 – Define protected Developer-only settings.
+- [ ] BRD-08 – Define ordinary business settings.
+- [ ] BRD-09 – Select Bootstrap or Tailwind CSS.
+- [ ] BRD-10 – Design shared application layouts.
+- [ ] BRD-11 – Define four theme colour palettes.
+- [ ] BRD-12 – Design theme configuration mechanism.
+- [ ] BRD-13 – Design organization logo upload and storage.
+- [ ] BRD-14 – Define branding placement across application interfaces.
+- [ ] BRD-15 – Define branding requirements for receipts and invoices.
+- [ ] BRD-16 – Define accessibility and responsive design requirements.
+- [ ] BRD-17 – Define initial installation verification requirements.
+- [ ] BRD-18 – Establish minimum backup and update safety requirements.
+- [ ] BRD-19 – Reconcile organization settings design with the database schema.
+- [ ] BRD-20 – Review and approve installation and branding architecture.
+
+#### Initial Theme Direction
+
+- Corporate Blue
+- Emerald Green
+- Royal Purple
+- Slate Professional
+
+#### Completion criteria
+
+- installation workflow approved
+- account provisioning mechanism approved
+- organization settings structure approved
+- protected branding boundaries confirmed
+- frontend styling framework selected
+- theme architecture approved
+- relevant database schema updates approved
+- deployment safety requirements documented
 
 ---
 
-### Phase 7 — Reporting & Insights
+### Phase 6 – Core Application Implementation
 
-28. Reports
-29. Dashboards
-30. Business analytics
+Status: PLANNED
+
+Priority: Critical
+
+#### Tasks
+
+- [ ] CORE-01 – Verify Laravel project environment.
+- [ ] CORE-02 – Configure approved application dependencies.
+- [ ] CORE-03 – Configure database connection.
+- [ ] CORE-04 – Create approved database migrations.
+- [ ] CORE-05 – Establish base models and relationships.
+- [ ] CORE-06 – Configure authentication.
+- [ ] CORE-07 – Configure Spatie Laravel Permission.
+- [ ] CORE-08 – Implement role and permission seeders.
+- [ ] CORE-09 – Implement secure Developer account provisioning.
+- [ ] CORE-10 – Implement initial Super Admin provisioning.
+- [ ] CORE-11 – Implement workspace access middleware.
+- [ ] CORE-12 – Implement approved authorization policies.
+- [ ] CORE-13 – Establish Developer Workspace layout.
+- [ ] CORE-14 – Establish Administration Workspace layout.
+- [ ] CORE-15 – Establish Business Workspace layout.
+- [ ] CORE-16 – Implement user management.
+- [ ] CORE-17 – Implement protected role assignment.
+- [ ] CORE-18 – Implement organization configuration.
+- [ ] CORE-19 – Implement protected branding management.
+- [ ] CORE-20 – Implement secure logo management.
+- [ ] CORE-21 – Implement theme selection.
+- [ ] CORE-22 – Implement ordinary business settings.
+- [ ] CORE-23 – Implement foundational audit mechanisms.
+- [ ] CORE-24 – Implement foundational dashboards and navigation.
+- [ ] CORE-25 – Test authentication and authorization.
+- [ ] CORE-26 – Test Developer privilege protection.
+- [ ] CORE-27 – Test branding and theme functionality.
+- [ ] CORE-28 – Verify independent installation behaviour.
+- [ ] CORE-29 – Review and approve core application foundation.
+
+#### Completion criteria
+
+- authentication functional
+- approved roles and permissions implemented
+- all three workspaces functional
+- unauthorized workspace access prevented
+- Developer-only settings protected
+- organization branding configurable
+- all four themes functional
+- foundational audit mechanisms operational
+- applicable tests passing
 
 ---
 
-### Phase 8 — SaaS Features
+### Phase 7 – Driving School Operations
 
-31. Tenant onboarding
-32. Subscription/packages
-33. Platform reports
-34. Support mode UI improvements
+Status: PLANNED
+
+#### Tasks
+
+- [ ] OPS-01 – Define detailed operational module requirements.
+- [ ] OPS-02 – Implement branch management.
+- [ ] OPS-03 – Implement student management.
+- [ ] OPS-04 – Implement instructor management.
+- [ ] OPS-05 – Implement vehicle management.
+- [ ] OPS-06 – Implement lesson management.
+- [ ] OPS-07 – Implement lesson scheduling.
+- [ ] OPS-08 – Implement scheduling conflict prevention.
+- [ ] OPS-09 – Implement lesson attendance.
+- [ ] OPS-10 – Implement student progress tracking.
+- [ ] OPS-11 – Implement driving test management.
+- [ ] OPS-12 – Implement document management.
+- [ ] OPS-13 – Implement approved branch-level access restrictions.
+- [ ] OPS-14 – Implement operational dashboards.
+- [ ] OPS-15 – Test operational module interactions.
+- [ ] OPS-16 – Review and approve operational modules.
+
+#### Completion criteria
+
+- approved operational modules functional
+- relevant relationships working correctly
+- scheduling conflicts handled appropriately
+- role-based access enforced
+- branch-related requirements satisfied
+- operational workflows tested
+
+Detailed MVP scope must be approved before implementing optional functionality.
 
 ---
 
-### Phase 9 — Optimization & Scaling
+### Phase 8 – Commercial and Financial System
 
-35. Performance improvements
-36. Security hardening
-37. Audit improvements
-38. Optional architectural scaling
+Status: PLANNED
+
+Priority: Critical
+
+#### Tasks
+
+- [ ] FIN-01 – Finalize commercial workflow requirements.
+- [ ] FIN-02 – Finalize payment workflow.
+- [ ] FIN-03 – Finalize receipt and invoice numbering rules.
+- [ ] FIN-04 – Implement enquiry management.
+- [ ] FIN-05 – Implement sales management.
+- [ ] FIN-06 – Implement booking management.
+- [ ] FIN-07 – Implement payment recording.
+- [ ] FIN-08 – Implement receipt generation.
+- [ ] FIN-09 – Implement invoice generation.
+- [ ] FIN-10 – Implement outstanding balance calculations.
+- [ ] FIN-11 – Implement debt tracking.
+- [ ] FIN-12 – Implement expense management.
+- [ ] FIN-13 – Implement approved refund workflows.
+- [ ] FIN-14 – Implement approved reversal and cancellation workflows.
+- [ ] FIN-15 – Implement financial transaction logs.
+- [ ] FIN-16 – Implement duplicate transaction prevention.
+- [ ] FIN-17 – Implement financial summaries.
+- [ ] FIN-18 – Implement financial authorization controls.
+- [ ] FIN-19 – Implement financial audit mechanisms.
+- [ ] FIN-20 – Test financial calculations.
+- [ ] FIN-21 – Test transaction consistency and failure handling.
+- [ ] FIN-22 – Test reporting reconciliation.
+- [ ] FIN-23 – Review and approve financial system.
+
+#### Completion criteria
+
+- approved commercial workflows functional
+- payments and receipts traceable
+- invoices and balances accurate
+- finalized transactions protected
+- approved financial correction workflows functional
+- duplicate transaction processing prevented
+- financial totals reconcile with source records
+- financial authorization enforced
+- financial tests passing
+
+Financial implementation must follow the approved database and financial transaction architecture.
+
+Any workflow decisions affecting the database schema must be resolved before the relevant migrations are implemented.
 
 ---
 
-## 8. Important Rule
+### Phase 9 – Reporting and Business Oversight
 
-Before any major work, read:
+Status: PLANNED
 
+#### Tasks
+
+- [ ] RPT-01 – Define reporting requirements by role.
+- [ ] RPT-02 – Implement Business Owner dashboard.
+- [ ] RPT-03 – Implement Manager dashboard.
+- [ ] RPT-04 – Implement Sales dashboard.
+- [ ] RPT-05 – Implement Accounts dashboard.
+- [ ] RPT-06 – Implement daily sales reports.
+- [ ] RPT-07 – Implement student registration reports.
+- [ ] RPT-08 – Implement payment reports.
+- [ ] RPT-09 – Implement outstanding debt reports.
+- [ ] RPT-10 – Implement expense reports.
+- [ ] RPT-11 – Implement instructor activity reports.
+- [ ] RPT-12 – Implement vehicle activity reports.
+- [ ] RPT-13 – Implement lesson and scheduling reports.
+- [ ] RPT-14 – Implement student progress reports.
+- [ ] RPT-15 – Implement branch-level reports.
+- [ ] RPT-16 – Implement organization-wide reports.
+- [ ] RPT-17 – Implement financial performance summaries.
+- [ ] RPT-18 – Implement transaction timeline and activity visibility.
+- [ ] RPT-19 – Implement authorized audit reporting.
+- [ ] RPT-20 – Implement approved report export functionality.
+- [ ] RPT-21 – Verify reporting accuracy.
+- [ ] RPT-22 – Review and approve reporting modules.
+
+#### Completion criteria
+
+- dashboards respect role permissions
+- reports reflect committed business records
+- financial reports reconcile with source transactions
+- branch and organization-wide reporting functional
+- unauthorized reporting access prevented
+- reporting performance acceptable
+
+---
+
+### Phase 10 – Deployment, Updates and Hardening
+
+Status: PLANNED
+
+Priority: Critical before production release
+
+#### Tasks
+
+- [ ] DEP-01 – Finalize production hosting requirements.
+- [ ] DEP-02 – Document independent installation procedures.
+- [ ] DEP-03 – Establish release versioning conventions.
+- [ ] DEP-04 – Define software distribution mechanism.
+- [ ] DEP-05 – Design controlled software update workflow.
+- [ ] DEP-06 – Define database migration and recovery strategy.
+- [ ] DEP-07 – Define backup and retention policies.
+- [ ] DEP-08 – Implement approved backup procedures.
+- [ ] DEP-09 – Implement recovery procedures.
+- [ ] DEP-10 – Test backup restoration.
+- [ ] DEP-11 – Test installation-specific configuration preservation.
+- [ ] DEP-12 – Test software updates across independent installations.
+- [ ] DEP-13 – Review software ownership and licensing requirements.
+- [ ] DEP-14 – Implement approved licensing mechanism, if required.
+- [ ] DEP-15 – Perform security review.
+- [ ] DEP-16 – Perform privilege escalation testing.
+- [ ] DEP-17 – Perform financial integrity review.
+- [ ] DEP-18 – Perform performance optimization.
+- [ ] DEP-19 – Verify mobile responsiveness and accessibility.
+- [ ] DEP-20 – Prepare technical deployment documentation.
+- [ ] DEP-21 – Prepare application administration documentation.
+- [ ] DEP-22 – Prepare end-user documentation.
+- [ ] DEP-23 – Conduct final acceptance testing.
+- [ ] DEP-24 – Approve production release.
+
+#### Completion criteria
+
+- repeatable independent deployment verified
+- secure account provisioning verified
+- software update procedures verified
+- organization configuration preserved during updates
+- backup restoration successfully tested
+- security and authorization reviewed
+- financial integrity verified
+- production documentation completed
+- production release explicitly approved
+
+Security, testing, backup, and deployment requirements must be considered throughout development.
+
+They must not be postponed entirely until Phase 10.
+
+---
+
+## 8. Blocked / Needs Decision
+
+The following architectural and business decisions require further review.
+
+| Decision Area                         | Related Task     | Required Before                                |
+| ------------------------------------- | ---------------- | ---------------------------------------------- |
+| Detailed Roles and Permissions Matrix | AUTH-17          | Authorization implementation                   |
+| Permission naming conventions         | AUTH-05          | Permission implementation                      |
+| Super Admin Business Workspace access | AUTH-09          | Workspace implementation                       |
+| Developer access to business records  | AUTH-10          | Authorization implementation                   |
+| Developer account provisioning        | AUTH-11 / BRD-04 | Account implementation                         |
+| Developer account recovery            | AUTH-11          | Authentication implementation                  |
+| Authentication approach               | AUTH-12          | Authentication implementation                  |
+| Middleware and policy design          | AUTH-13          | Route protection implementation                |
+| Branch architecture                   | DB-03            | Database schema approval                       |
+| Financial transaction architecture    | DB-08            | Financial schema approval                      |
+| Payment workflow                      | FIN-02           | Relevant database and financial implementation |
+| Receipt and invoice numbering         | FIN-03           | Relevant database and financial implementation |
+| Audit trail structure                 | DB-13            | Audit implementation                           |
+| Organization settings structure       | BRD-06           | Configuration implementation                   |
+| Bootstrap vs Tailwind CSS             | BRD-09           | UI implementation                              |
+| Theme implementation                  | BRD-12           | Branding implementation                        |
+| Hosting requirements                  | BRD-02           | Deployment preparation                         |
+| Software ownership and licensing      | DEP-13           | Commercial distribution                        |
+| Software update distribution          | DEP-04 / DEP-05  | Production release                             |
+| Backup and recovery strategy          | DEP-07 / DEP-09  | Production deployment                          |
+
+These are outstanding decisions, not necessarily blockers to the current documentation reconstruction phase.
+
+---
+
+### 8.1 Business Scope Decisions
+
+The following business requirements remain subject to confirmation:
+
+- whether vehicle management is essential in the initial MVP
+- whether instructor payroll is included in the initial MVP
+- whether online payment integration is required
+- whether customer-facing booking is required
+- whether student or instructor self-service access is required
+- whether advanced accounting integration is required
+- whether document management is essential in the initial MVP
+- which report export formats are required
+- which branch-level restrictions are required
+
+These items must not be treated as approved implementation scope.
+
+Optional functionality must not delay the approved core system unnecessarily.
+
+---
+
+## 9. Superseded / Retired Tasks
+
+The following original Version 1.x architectural tasks have been superseded or retired.
+
+| Original Task                                 | Status     | Reason                                  |
+| --------------------------------------------- | ---------- | --------------------------------------- |
+| Confirm shared database multi-tenancy         | SUPERSEDED | Independent database per installation   |
+| Define global and tenant-owned tables         | SUPERSEDED | Business-domain table classification    |
+| Define tenant_id ownership rules              | RETIRED    | No multi-tenant isolation requirement   |
+| Implement tenant context resolver             | RETIRED    | Independent installation model          |
+| Implement tenant switching                    | RETIRED    | No centralized tenant context           |
+| Design SaaS Super Admin support mode          | RETIRED    | Local administration model              |
+| Implement tenant.workspace middleware         | RETIRED    | Business Workspace authorization        |
+| Implement resolved.tenant middleware          | RETIRED    | No tenant context resolution            |
+| Implement centralized tenant onboarding       | SUPERSEDED | Independent installation provisioning   |
+| Implement tenant settings                     | SUPERSEDED | Organization configuration              |
+| Implement SaaS subscription packages          | RETIRED    | Licensing model pending separate review |
+| Implement platform-wide tenant reporting      | RETIRED    | Organization-level reporting            |
+| Implement platform-wide tenant administration | RETIRED    | Local Super Admin administration        |
+
+The original architectural work remains part of DSMS project history.
+
+Superseded decisions must not be implemented under Architecture Version 2.0 without explicit approval.
+
+---
+
+## 10. Approved Workspace Reference
+
+### Developer Workspace
+
+Route prefix:
+
+`/developer`
+
+Primary authorized role:
+
+- Developer
+
+Purpose:
+
+Protected organization configuration, branding, themes, and approved technical administration.
+
+---
+
+### Administration Workspace
+
+Route prefix:
+
+`/super-admin`
+
+Primary authorized role:
+
+- Super Admin
+
+Purpose:
+
+Local application administration, user management, approved role assignment, and ordinary business configuration.
+
+---
+
+### Business Workspace
+
+Route prefix:
+
+`/app`
+
+Primary authorized roles:
+
+- Business Owner
+- Manager
+- Sales
+- Accounts
+
+Purpose:
+
+Daily driving school operations, commercial activities, financial management, and business reporting.
+
+Additional workspace access must be explicitly approved through the Roles and Permissions Matrix.
+
+---
+
+## 11. Task Completion Requirements
+
+A task must not be marked completed merely because:
+
+- an AI assistant suggested an approach
+- a code example was generated
+- a document draft was prepared
+- a feature was partially implemented
+- a user interface was created without server-side functionality
+- a decision was discussed without approval
+
+### Architecture Task Completion
+
+An architecture task is completed when:
+
+1. The requirement is understood.
+2. Alternatives and implications have been evaluated.
+3. The decision has been approved.
+4. The relevant documentation has been updated.
+5. Dependencies and outstanding decisions have been identified.
+
+### Documentation Task Completion
+
+A documentation task is completed when:
+
+1. The replacement has been prepared.
+2. The contents have been reviewed.
+3. The document has been saved.
+4. Architectural consistency has been verified.
+5. The approved changes have been committed.
+
+### Implementation Task Completion
+
+An implementation task is completed when:
+
+1. The approved requirements have been implemented.
+2. Relevant validation is working.
+3. Authorization is enforced.
+4. Applicable tests have passed.
+5. Financial and operational integrity is preserved.
+6. Documentation has been updated where necessary.
+7. The Task Board has been updated.
+8. The approved changes have been committed.
+
+---
+
+## 12. Task Management Rules
+
+1. Work on the next verified task.
+
+2. Avoid starting unrelated tasks unnecessarily.
+
+3. Maintain stable task identifiers.
+
+4. Record blockers and unresolved decisions.
+
+5. Distinguish architectural approval from implementation completion.
+
+6. Do not mark unverified work as completed.
+
+7. Update task status after meaningful progress.
+
+8. Update HANDOFF.md after major development sessions.
+
+9. Update ARCHITECTURE_NOTES.md after approved architectural decisions.
+
+10. Keep related documentation consistent.
+
+11. Commit approved changes to Git.
+
+12. Do not reintroduce retired architecture without explicit approval.
+
+13. Do not begin implementation before dependent architectural decisions are finalized.
+
+14. Review task priorities when requirements change.
+
+15. Preserve the single reusable master codebase.
+
+---
+
+## 13. AI Starting Requirements
+
+Before undertaking major DSMS work, read:
+
+- docs/ReadMeFirst.md
 - docs/AI_MEMORY.md
 - docs/AI_DEVELOPMENT_BLUEPRINT.md
+- docs/ARCHITECTURE_NOTES.md
 - docs/HANDOFF.md
 - docs/TASK_BOARD.md
 
----
+Use the Master Boot Prompt stored in:
 
-## 9. Current Phase
+- docs/AI_PROMPT_LIBRARY.md
 
-Phase: Authorization & Access Design Phase
+Confirm:
 
-Description:
-The core system architecture has now been defined and documented.
+- current architecture version
+- current development phase
+- current task
+- completed dependencies
+- outstanding decisions
+- verified repository state
 
-Completed architecture decisions include:
+If required information is unavailable, request it rather than inventing project details.
 
-- tenancy model
-- tenant table classification
-- tenant data ownership rules
-- tenant context resolution strategy
-- support mode design
-- workspace and route architecture
-- middleware and access control architecture
-
-Current focus is:
-
-- roles and permissions matrix design
-- permission grouping strategy
-- preparation for high-level database design
-
-No production code should be written until role-permission and database design decisions are finalized.
+During Architecture Version 2.0 reconstruction, identify conflicting legacy instructions before proceeding.
 
 ---
+
+## 14. Current Phase
+
+Phase:
+
+Phase 2 – Architecture Version 2.0 Reconstruction
+
+Status:
+
+IN PROGRESS
+
+Architecture:
+
+Standalone, configurable, white-label Laravel 12 modular monolith.
+
+Current objectives:
+
+- complete documentation reconstruction
+- remove obsolete multi-tenant instructions
+- establish consistent Architecture Version 2.0 project context
+- preserve valid foundation work
+- prepare for detailed authorization architecture
+
+Current documentation progress:
+
+- AI_MEMORY.md – replacement draft prepared
+- AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
+- ARCHITECTURE_NOTES.md – replacement draft prepared
+- TASK_BOARD.md – replacement draft prepared
+- HANDOFF.md – next
+- AI_PROMPT_LIBRARY.md – pending
+- ReadMeFirst.md – pending
+- README.md – pending
+- WORKFLOW_TEST_PROMPT.md – pending
+
+Immediate next task:
+
+ARC-23 – Reconstruct docs/HANDOFF.md.
+
+Next major development phase:
+
+Phase 3 – Authorization Architecture.
+
+No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
+
+---
+
+## 15. Important Principles
+
+DSMS is one reusable software product with multiple independent installations.
+
+DSMS is not a centralized multi-tenant SaaS platform.
+
+Architecture must guide implementation.
+
+Approved decisions must be documented.
+
+Task completion must be verified.
+
+Financial integrity must never be compromised.
+
+Developer-only configuration must remain protected.
+
+The master codebase must remain reusable.
+
+> Plan deliberately. Implement incrementally. Verify consistently. Document continuously.
