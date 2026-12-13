@@ -192,9 +192,9 @@ The following documents must be aligned with the approved standalone white-label
 | ARC-21  | docs/ARCHITECTURE_NOTES.md       | DRAFT READY |
 | ARC-22  | docs/TASK_BOARD.md               | DRAFT READY |
 | ARC-23  | docs/HANDOFF.md                  | COMPLETED   |
-| ARC-24  | docs/AI_PROMPT_LIBRARY.md        | NEXT        |
-| ARC-25  | docs/ReadMeFirst.md              | PENDING     |
-| ARC-26  | README.md                        | PENDING     |
+| ARC-24  | docs/AI_PROMPT_LIBRARY.md        | COMPLETED   |
+| ARC-25  | docs/ReadMeFirst.md              | DRAFT READY |
+| ARC-26  | README.md                        | NEXT        |
 | ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | PENDING     |
 
 Additional reconstruction tasks:
@@ -224,12 +224,12 @@ Document statuses must be updated when these requirements are verified.
 
 Immediate next task:
 
-ARC-24 – Reconstruct docs/AI_PROMPT_LIBRARY.md.
+ARC-26 – Reconstruct README.md.
 
 Remaining documentation must be reconstructed in the following order:
 
-1. HANDOFF.md
-2. AI_PROMPT_LIBRARY.md
+1. README.md
+2. docs/WORKFLOW_TEST_PROMPT.md
 3. ReadMeFirst.md
 4. README.md
 5. WORKFLOW_TEST_PROMPT.md
@@ -922,79 +922,56 @@ An implementation task is completed when:
 
 ---
 
-## 13. AI Starting Requirements
+## 13. Recommended Next Task
 
-Before undertaking major DSMS work, read:
+Task Identifier:
 
-- docs/ReadMeFirst.md
-- docs/AI_MEMORY.md
-- docs/AI_DEVELOPMENT_BLUEPRINT.md
-- docs/ARCHITECTURE_NOTES.md
-- docs/HANDOFF.md
-- docs/TASK_BOARD.md
+ARC-26
 
-Use the Master Boot Prompt stored in:
+Task:
 
-- docs/AI_PROMPT_LIBRARY.md
+Reconstruct README.md.
 
-Confirm:
+Objective:
 
-- current architecture version
-- current development phase
-- current task
-- completed dependencies
-- outstanding decisions
-- verified repository state
+Update the root repository README to accurately describe DSMS as a standalone, configurable, white-label Driving School Management System operating under Architecture Version 2.0.
 
-If required information is unavailable, request it rather than inventing project details.
+The updated README should include:
 
-During Architecture Version 2.0 reconstruction, identify conflicting legacy instructions before proceeding.
+- project identity
+- product overview
+- business objectives
+- approved technical stack
+- standalone deployment model
+- independent database architecture
+- reusable master codebase strategy
+- application workspaces
+- application roles
+- white-label branding capabilities
+- development status
+- documentation references
+- developer onboarding instructions
+- AI-assisted development methodology
 
----
+The README must not describe DSMS as a centralized multi-tenant SaaS platform.
 
-## 14. Current Phase
+Do not present planned features as completed functionality.
 
-Phase:
+Do not provide unverified installation instructions.
 
-Phase 2 – Architecture Version 2.0 Reconstruction
+Completion requirements:
 
-Status:
+- replacement README prepared
+- content reviewed
+- Architecture Version 2.0 alignment confirmed
+- relevant documentation references verified
+- TASK_BOARD.md updated
+- HANDOFF.md updated where required
+- repository changes reviewed and committed
 
-IN PROGRESS
+After completion, proceed to:
 
-Architecture:
-
-Standalone, configurable, white-label Laravel 12 modular monolith.
-
-Current objectives:
-
-- complete documentation reconstruction
-- remove obsolete multi-tenant instructions
-- establish consistent Architecture Version 2.0 project context
-- preserve valid foundation work
-- prepare for detailed authorization architecture
-
-Current documentation progress:
-
-- AI_MEMORY.md – replacement draft prepared
-- AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
-- ARCHITECTURE_NOTES.md – replacement draft prepared
-- TASK_BOARD.md – replacement prepared and under maintenance
-- HANDOFF.md – completed and committed
-- AI_PROMPT_LIBRARY.md – replacement draft prepared
-- ReadMeFirst.md – next
-- README.md – pending
-- WORKFLOW_TEST_PROMPT.md – pending
-
-Immediate next task:
-
-ARC-25 – Reconstruct docs/ReadMeFirst.md.
-
-Next major development phase:
-
-Phase 3 – Authorization Architecture.
-
-No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
+ARC-27 – Reconstruct docs/WORKFLOW_TEST_PROMPT.md.
 
 ---
 
