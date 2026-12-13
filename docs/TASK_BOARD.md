@@ -195,7 +195,7 @@ The following documents must be aligned with the approved standalone white-label
 | ARC-24  | docs/AI_PROMPT_LIBRARY.md        | COMPLETED   |
 | ARC-25  | docs/ReadMeFirst.md              | COMPLETED   |
 | ARC-26  | README.md                        | COMPLETED   |
-| ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | DRAFT READY |
+| ARC-27  | docs/WORKFLOW_TEST_PROMPT.md     | COMPLETED   |
 
 Additional reconstruction tasks:
 
@@ -224,9 +224,9 @@ Document statuses must be updated when these requirements are verified.
 
 Immediate next task:
 
-ARC-28 – Perform cross-document consistency review.
+ARC-28 – Perform cross-document consistency review (IN PROGRESS).
 
-All nine replacement documents have now been prepared.
+All nine replacement drafts have been prepared. Archive review found ARCHITECTURE_NOTES.md still at V1.3. The corrective V2.0 decision log and synchronized Handoff must be reviewed, saved and committed before ARC-28 can close.
 
 The project must proceed through the remaining verification and reconstruction completion tasks before beginning Phase 3.
 
@@ -979,15 +979,15 @@ Current documentation progress:
 
 - AI_MEMORY.md – replacement draft prepared
 - AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
-- ARCHITECTURE_NOTES.md – replacement draft prepared
+- ARCHITECTURE_NOTES.md – V1.3 found in archive; corrective V2.0 replacement prepared, verification pending
 - TASK_BOARD.md – verified and under maintenance
-- HANDOFF.md – reconstructed; synchronization required during ARC-28
+- HANDOFF.md – synchronized replacement prepared during ARC-28; verification pending
 - AI_PROMPT_LIBRARY.md – completed and committed
 - ReadMeFirst.md – completed and committed
 - README.md – completed and committed
-- WORKFLOW_TEST_PROMPT.md – replacement draft prepared
+- WORKFLOW_TEST_PROMPT.md – completed and committed
 
-All nine replacement documents have now been prepared.
+All nine replacement drafts have been prepared. Archive review found ARCHITECTURE_NOTES.md still at V1.3. The corrective V2.0 decision log and synchronized Handoff must be reviewed, saved and committed before ARC-28 can close.
 
 Outstanding verification tasks:
 
@@ -999,7 +999,7 @@ Outstanding verification tasks:
 
 Immediate next task:
 
-ARC-28 – Perform cross-document consistency review.
+ARC-28 – Perform cross-document consistency review (IN PROGRESS).
 
 Next major development phase:
 

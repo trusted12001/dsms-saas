@@ -1,484 +1,131 @@
 # DSMS Architecture Notes
 
-Version: 1.3
-Status: Active
-Last Updated: 8 April 2026
-
----
+Version: 2.0  
+Status: Active – Architecture Reconstruction  
+Last Updated: 13 December 2026
 
 ## Purpose
 
-This document records key architectural decisions made during the development of DSMS.
-
-It answers:
-
-- Why was this approach chosen?
-- What alternatives were considered?
-- What are the implications?
-
-This prevents confusion and repeated rework.
-
----
+This is the authoritative architectural decision log. Version 2.0 supersedes Version 1.3. The previous decisions remain available through Git history. Approved direction is not evidence of implementation. Pending details require approval before dependent production work.
 
 ## Decision Log
 
----
+### 1. Application Architecture and Deployment Model
 
-### 1. Multi-Tenant Approach
+**Status: Approved.** DSMS is a standalone, configurable, white-label Driving School Management System. Maintain one reusable Laravel 12 master codebase, with independent hosting and application installations for each driving school. Prefer configuration over customer-specific source forks.
 
-Decision:
+Rationale: independent operational ownership and branding, without centralized SaaS tenancy complexity. Centralized SaaS, shared databases and separately maintained customer forks are not the selected model. Independent deployments require controlled maintenance and updates.
 
-Use **shared database, shared schema multi-tenancy** with `tenant_id` on tenant-owned records.
+### 2. Database Architecture
 
-Details:
+**Status: Approved direction; detailed schema pending.** Each installation uses its own MySQL database, credentials, migrations and backups. No centralized tenants table, shared tenant schema or tenant_id-based installation isolation is required. Define business-domain tables, relationships, constraints and indexes during Phase 4.
 
-- Single database for the entire platform
-- All tenants share the same tables
-- Tenant-owned records include a `tenant_id` column
-- Data isolation is enforced at the application level
+### 3. Roles and Permissions
 
-Reason:
+**Status: Approved direction; matrix pending.** Use Spatie Laravel Permission. Six roles: Developer, Super Admin, Business Owner, Manager, Sales and Accounts. Apply least privilege, explicit permissions, workspace and action authorization, and record-level controls. No automatic role hierarchy or unrestricted business access for privileged roles.
 
-- Easier to implement and maintain
-- Best fit for Laravel monolith architecture
-- Supports real-time reporting and aggregation more easily
-- Lower infrastructure complexity and cost for MVP and early growth
+### 4. Developer Role and Privilege Boundaries
 
-Alternatives considered:
+**Status: Approved direction; implementation pending.** Developer controls protected organization name, logo, selected theme and authorized technical configuration. Super Admin cannot assign Developer privileges, elevate users to Developer or change protected branding. Developer business access requires explicit approved permissions. Provisioning, recovery and detailed permissions remain pending. Application controls cannot prevent bypass by an unrestricted server, source or database administrator.
 
-- Multi-database per tenant
-- Laravel tenancy package / more advanced tenancy models
+### 5. White-Label Branding
 
-Why not chosen now:
-
-- Higher operational complexity
-- Slower development speed
-- Harder platform-wide reporting
-- Not necessary at current project stage
-
-Future plan:
-
-- Can evolve into more advanced tenancy patterns if scale demands it
-
----
-
-### 2. Tenant Table Classification
-
-Decision:
-
-Tables are classified into global tables and tenant-owned tables.
-
-#### Global Tables (no tenant_id)
-
-- tenants
-- roles
-- permissions
-
-#### Tenant-Owned Tables (with tenant_id)
-
-- users
-- students
-- instructors
-- vehicles
-- lessons
-- schedules
-- payments
-- receipts
-- expenses
-- branches
-- transaction_logs
-- student_progress
-- driving_tests
-- tenant_settings
-
-Notes:
-
-- Super Admin users may have `tenant_id = null`
-- All tenant-owned records must include `tenant_id`
-
-Implication:
-
-- Tenant isolation must be enforced consistently
-- Queries must not assume ownership indirectly where explicit ownership is required
-
----
-
-### 3. Roles & Permissions System
-
-Decision:
-
-Use **Spatie Laravel Permission**
-
-Reason:
-
-- Mature and widely used
-- Supports role + permission structure
-- Easy to integrate with Laravel
-
-Current role direction:
-
-- Super Admin
-- Business Owner
-- Manager
-- Sales
-- Accounts
-
-Implication:
-
-- Roles and permissions remain globally defined
-- Tenant restriction is enforced through `users.tenant_id` and tenant-aware authorization
-
----
-
-### 4. Tenant Context Resolution Strategy
-
-Decision:
-
-Tenant context is resolved centrally using the authenticated user, with controlled Super Admin override through support mode.
-
-Rules:
-
-1. Every tenant-owned request must resolve an active tenant.
-2. For tenant users, tenant context comes from `auth()->user()->tenant_id`.
-3. Tenant users cannot switch tenants.
-4. Super Admin has no active tenant by default.
-5. Super Admin may enter a tenant context only through explicit support mode.
-6. Tenant context must be resolved server-side only.
-7. Tenant context must not come from request input such as URL, form, or query parameters.
-8. No tenant-owned query should execute without a valid resolved tenant context.
-
-Reason:
-
-- Simpler and safer than request-driven or URL-driven tenant selection
-- Prevents cross-tenant leakage
-- Fits Laravel middleware/controller/policy patterns well
-- Supports clean SaaS support workflows
-
-Implication:
-
-- Tenant context logic must be centralized
-- Controllers and services must not implement ad-hoc tenant resolution logic
-
----
-
-### 5. Support Mode Design
-
-Decision:
-
-Super Admin can explicitly enter a tenant workspace using **Support Mode**.
-
-Rules:
-
-- Support mode must be explicitly entered and exited
-- The active tenant should be clearly visible in the UI
-- Support actions should be auditable
-- Support mode should use controlled server-side tenant context, likely session-based
-
-Reason:
-
-- Allows safe tenant troubleshooting and guided support
-- Prevents confusion between platform context and tenant context
-- Makes Super Admin assistance deliberate and traceable
-
-Implication:
-
-- Support-mode state must be managed carefully
-- Sensitive actions may later require extra safeguards
-
----
+**Status: Approved direction.** Configure organization identity, logo and theme without customer-specific code forks. Only authorized Developers may change protected branding through the application. Potential placements include login, navigation, dashboards, receipts, invoices and printed reports; exact placements and secure upload mechanisms remain pending. Preserve branding during updates.
 
 ### 6. Financial Data Handling
 
-Decision:
+**Status: Approved principles; detailed workflows pending.** Financial records must be accurate, consistent, traceable and auditable. Use appropriate fixed-precision monetary representations, database transactions and duplicate prevention. Protect finalized records from silent edits or deletion. Corrections require approved cancellation, refund, reversal or adjustment workflows with history and auditability. Reconcile financial reports with source transactions. These rules apply to every role. Detailed calculations, payment allocation, numbering and lifecycle rules require approval.
 
-All financial transactions must be:
+### 7. Data Ownership and Organization Boundaries
 
-- recorded explicitly
-- traceable
-- immutable where necessary
-
-Implication:
-
-- introduce `transaction_logs` table
-- avoid silent updates to financial data
-- use audit trail where possible
-
----
-
-### 7. Data Ownership Rule
-
-Decision:
-
-Tenant-owned operational records must always store `tenant_id` explicitly.
-
-Rules:
-
-- `tenant_id` must be assigned from resolved tenant context, not user input
-- Do not rely only on indirect relationships for tenant ownership
-- Always store `tenant_id` explicitly on operational tables where ownership matters
-
-Reason:
-
-- Safer tenant filtering
-- Easier reporting
-- Clearer auditing
-- Simpler joins and better maintainability
-
-Implication:
-
-- Record creation flows must assign tenant ownership automatically from server-side context
-
----
+**Status: Approved.** One organization per independent installation, potentially with multiple branches. No tenant resolver, switching, centralized tenant administration or SaaS support mode. Installation independence does not replace record-level authorization. Branch access rules remain pending.
 
 ### 8. Real-Time Transaction Philosophy
 
-Decision:
-
-System should reflect business state immediately.
-
-Implication:
-
-- no delayed processing for core transactions
-- dashboards must update based on latest data
-- reporting must use live data
-
----
+**Status: Approved.** Committed business transactions must be reflected in relevant views without unnecessary delay. Noncritical background processing is permissible where appropriate. WebSockets are not an automatic requirement.
 
 ### 9. Monolith vs Microservices
 
-Decision:
+**Status: Approved.** Use a modular Laravel monolith with MySQL and Blade. Maintain domain boundaries and transactional consistency. Extract services only if a later approved architectural need justifies it. Avoid unnecessary infrastructure complexity.
 
-Use **Laravel Monolith**
+### 10. UI and Theme Strategy
 
-Reason:
+**Status: Partially approved.** Four initial themes: Corporate Blue, Emerald Green, Royal Purple and Slate Professional. All share layouts, navigation, components and functionality. Developer-only theme selection. Bootstrap versus Tailwind CSS, exact palettes, accessibility requirements, CSS mechanism and storage remain pending. Neither styling framework is approved by this decision.
 
-- Faster development
-- Easier maintenance for MVP
-- Suitable for SaaS startup phase
+### 11. Module Isolation
 
-Future:
+**Status: Approved direction.** Organize responsibilities by domain using Laravel controllers, models, services, policies, Form Requests, Blade components and configuration as appropriate. Planned domains include core administration, students, instructors, vehicles, branches, lessons, scheduling, attendance, progress, tests, sales, bookings, finance, reporting and technical maintenance. Detailed scope remains subject to approval. A formal Modules directory is not mandated.
 
-- extract services only if necessary
+### 12. Workspace and Route Architecture
 
----
+**Status: Approved direction; detailed routes pending.**
 
-### 10. UI Strategy
+| Workspace | Prefix | Primary users |
+| --- | --- | --- |
+| Developer | `/developer` | Authorized Developers |
+| Administration | `/super-admin` | Local Super Admin |
+| Business | `/app` | Business Owner, Manager, Sales, Accounts |
 
-Status: Pending Decision
+Developer and Super Admin access to business records or workspace actions requires explicit approved permissions. No tenant routes or switching. Route examples are not finalized implementation contracts.
 
-Options:
+### 13. Middleware and Access Control Architecture
 
-- Bootstrap (fast)
-- Tailwind (modern, flexible)
+**Status: Approved direction; implementation pending.** Enforce authentication, workspace access, role/action permissions, record authorization and business rules server-side. Middleware protects workspace boundaries; policies and permissions protect actions and records; validation and database constraints protect integrity. UI visibility is not authorization. Possible middleware aliases (`auth`, `developer.workspace`, `super.admin`, `business.workspace`) are proposals only. Retire `tenant.workspace` and `resolved.tenant`.
 
-Recommendation:
+### 14. Organization Configuration Architecture
 
-Start with Bootstrap → upgrade later if needed
+**Status: Approved direction; storage pending.** Separate protected branding and technical configuration from ordinary business settings. Authorized business users may manage approved ordinary settings such as address, contact details, currency, timezone, numbering and operational preferences. Exact permissions, validation, storage and audit requirements remain pending. Preserve configuration during updates.
 
----
+### 15. Audit Trail Architecture
 
-### 11. Module Isolation Strategy
+**Status: Approved direction; implementation pending.** Audit sensitive administrative, permission, branding, configuration and financial actions. Record actor, action, affected record, timestamp and relevant changes where appropriate. Protect audit history from unauthorized alteration and avoid logging secrets. Storage, access, retention and detailed event coverage remain pending.
 
-Decision:
+### 16. Installation and Account Provisioning
 
-Use modular structure where possible:
+**Status: Approved direction; mechanism pending.** Establish repeatable installation procedures covering environment, database, unique application key, migrations, initial Developer and Super Admin provisioning, branding and readiness checks. No universal hardcoded Developer password or credentials in Git. Hosting requirements, provisioning and recovery mechanisms require approval.
 
-- Controllers grouped by domain
-- Models clearly scoped
-- Services for complex logic
+### 17. Software Update and Release Strategy
 
-Future Option:
+**Status: Approved direction; mechanism pending.** Maintain versioned releases and preserve installation-specific data, configuration, branding, users, uploaded files and secrets. Plan compatibility checks, backups, deployment, migrations, verification and recovery. Distribution, versioning conventions, automation and rollback procedures remain pending. Do not assume migrations are always reversible.
 
-Introduce `Modules/` structure if complexity grows
+### 18. Software Ownership and Licensing
 
----
+**Status: Pending decision.** Determine ownership, distribution rights, installation authorization, support, updates and commercial licensing separately. Application-level branding restrictions are not absolute protection against unrestricted infrastructure access.
 
-### 12. Workspace & Route Architecture
+### 19. Branch Architecture
 
-Decision:
+**Status: Pending detailed decision.** Branches are business entities within one organization, not tenants. Define branch relationships, assignments, access restrictions and reporting before approving dependent schema and authorization decisions.
 
-DSMS will use **two clearly separated workspace route structures**:
+### 20. Backup and Recovery Architecture
 
-- Super Admin Workspace → `/super-admin/...`
-- Tenant Workspace → `/app/...`
+**Status: Pending detailed decision.** Define database, uploaded file and configuration backups, frequency, retention, secure storage, restoration testing and responsibilities. Establish appropriate safeguards before operations affecting important data.
 
----
+## Previous Decision Mapping
 
-### Workspace Structure
+| V1.3 decision | V2.0 decision | Treatment |
+| --- | --- | --- |
+| 1 Multi-Tenant Approach | 1 | Superseded |
+| 2 Tenant Table Classification | 2 | Superseded |
+| 3 Roles and Permissions | 3 | Revised |
+| 4 Tenant Context | 2, 7 | Retired |
+| 5 Support Mode | 4 | Retired |
+| 6 Financial Data | 6 | Retained and expanded |
+| 7 Data Ownership | 7 | Revised |
+| 8 Real-Time Transactions | 8 | Retained |
+| 9 Monolith | 9 | Retained |
+| 10 UI Strategy | 10 | Revised |
+| 11 Module Isolation | 11 | Retained |
+| 12 Workspaces | 12 | Revised |
+| 13 Middleware | 13 | Revised |
 
-#### 1. Super Admin Workspace
+Centralized tenant management, shared tenant databases, tenant_id isolation, tenant resolution, switching, SaaS support mode, centralized subscriptions and platform-wide tenant reporting are superseded or retired.
 
-Prefix:
-`/super-admin`
+## Outstanding Decisions
 
-Used by:
+Detailed role matrix and permission naming; authentication; middleware and policies; Developer provisioning and recovery; branch architecture; database schema; financial workflows; audit storage and retention; organization settings; frontend styling; theme implementation; installation and hosting; licensing; update distribution; backup and disaster recovery.
 
-- Platform owner (Super Admin)
-
-Responsibilities:
-
-- Tenant management
-- Platform configuration
-- Package/subscription management
-- Platform-wide reporting
-- System monitoring
-- Support mode entry/exit
-
-Example Routes:
-
-- `/super-admin/dashboard`
-- `/super-admin/tenants`
-- `/super-admin/tenants/{tenant}`
-- `/super-admin/platform-users`
-- `/super-admin/packages`
-- `/super-admin/reports`
-- `/super-admin/settings`
-- `/super-admin/support-mode/enter/{tenant}`
-- `/super-admin/support-mode/exit`
-
----
-
-#### 2. Tenant Workspace
-
-Prefix:
-`/app`
-
-Used by:
-
-- Business Owner
-- Manager
-- Sales
-- Accounts
-- Super Admin (only in support mode)
-
-Responsibilities:
-
-- Daily driving school operations
-- Student and instructor management
-- Lesson scheduling
-- Payment and financial tracking
-- Reports and dashboards
-
-Example Routes:
-
-- `/app/dashboard`
-- `/app/students`
-- `/app/instructors`
-- `/app/vehicles`
-- `/app/lessons`
-- `/app/schedules`
-- `/app/payments`
-- `/app/receipts`
-- `/app/expenses`
-- `/app/reports`
-- `/app/settings`
-- `/app/users`
-
----
-
-### Route Design Principles
-
-1. Strict workspace separation
-2. No tenant_id in URLs
-3. Server-side tenant resolution
-4. Support mode uses same `/app/...` routes
-5. Flat route structure for MVP
-6. UI/layout separation between workspaces
-
----
-
-### 13. Middleware & Access Control Architecture
-
-Decision:
-
-DSMS will use a **layered middleware and access control architecture**.
-
----
-
-### Access Control Layers
-
-1. Authentication
-2. Workspace access middleware
-3. Tenant context enforcement
-4. Role/permission authorization
-
----
-
-### Middleware Families
-
-- `auth`
-- `super.admin`
-- `tenant.workspace`
-- `resolved.tenant`
-
----
-
-### Route Protection Model
-
-#### Super Admin
-
-- `auth`
-- `super.admin`
-
-#### Tenant Workspace
-
-- `auth`
-- `tenant.workspace`
-- `resolved.tenant`
-- - permissions/policies
-
----
-
-### Core Principle
-
-**Middleware controls access to areas.  
-Permissions control actions within areas.**
-
----
-
-### Super Admin Support Mode Rule
-
-Super Admin in support mode has full access within tenant workspace.
-
-All actions must be auditable.
-
----
-
-### Record-Level Tenant Protection
-
-Every tenant-owned record must match the effective tenant context.
-
----
-
-### Enforcement Locations
-
-- Middleware → access entry
-- Policies → action control
-- Controllers/services → safe data handling
-
----
-
-### DSMS Access Control Rules
-
-1. All protected routes require authentication
-2. Only Super Admin may access `/super-admin/...`
-3. Only tenant users or Super Admin in support mode may access `/app/...`
-4. Tenant context must always be resolved
-5. All queries must be tenant-scoped
-6. Tenant ownership must never come from request input
-
----
+Resolve dependencies before implementation. TASK_BOARD.md tracks the relevant tasks.
 
 ## Rules for Updating This File
 
-Update this file when:
-
-- a major architectural decision is made
-- a previous decision is changed
-- a better approach is adopted
-
----
-
-## Important Principle
-
-> If it is not documented here, it will be forgotten or debated again.
+Discuss alternatives and risks, obtain approval, record the decision and its status, update affected documentation and TASK_BOARD.md, update HANDOFF.md where required, and review and commit the changes. Preserve superseded decisions in Git history. Do not treat a recommendation as an approved decision.
