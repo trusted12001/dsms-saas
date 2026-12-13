@@ -954,8 +954,6 @@ During Architecture Version 2.0 reconstruction, identify conflicting legacy inst
 
 ## 14. Current Phase
 
-## 14. Current Phase
-
 Phase:
 
 Phase 2 – Architecture Version 2.0 Reconstruction
@@ -983,14 +981,14 @@ Current documentation progress:
 - ARCHITECTURE_NOTES.md – replacement draft prepared
 - TASK_BOARD.md – replacement prepared and under maintenance
 - HANDOFF.md – completed and committed
-- AI_PROMPT_LIBRARY.md – next
-- ReadMeFirst.md – pending
+- AI_PROMPT_LIBRARY.md – replacement draft prepared
+- ReadMeFirst.md – next
 - README.md – pending
 - WORKFLOW_TEST_PROMPT.md – pending
 
 Immediate next task:
 
-ARC-24 – Reconstruct docs/AI_PROMPT_LIBRARY.md.
+ARC-25 – Reconstruct docs/ReadMeFirst.md.
 
 Next major development phase:
 
