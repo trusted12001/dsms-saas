@@ -954,6 +954,28 @@ During Architecture Version 2.0 reconstruction, identify conflicting legacy inst
 
 ## 14. Current Phase
 
+## 14. Current Phase
+
+Phase:
+
+Phase 2 – Architecture Version 2.0 Reconstruction
+
+Status:
+
+IN PROGRESS
+
+Architecture:
+
+Standalone, configurable, white-label Laravel 12 modular monolith.
+
+Current objectives:
+
+- complete documentation reconstruction
+- remove obsolete multi-tenant instructions
+- establish consistent Architecture Version 2.0 project context
+- preserve valid foundation work
+- prepare for detailed authorization architecture
+
 Current documentation progress:
 
 - AI_MEMORY.md – replacement draft prepared
@@ -969,6 +991,12 @@ Current documentation progress:
 Immediate next task:
 
 ARC-24 – Reconstruct docs/AI_PROMPT_LIBRARY.md.
+
+Next major development phase:
+
+Phase 3 – Authorization Architecture.
+
+No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 
 ---
 
