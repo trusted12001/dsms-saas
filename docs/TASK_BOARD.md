@@ -187,10 +187,10 @@ The following documents must be aligned with the approved standalone white-label
 
 | Task ID | Document                         | Status      |
 | ------- | -------------------------------- | ----------- |
-| ARC-19  | docs/AI_MEMORY.md                | DRAFT READY |
-| ARC-20  | docs/AI_DEVELOPMENT_BLUEPRINT.md | DRAFT READY |
-| ARC-21  | docs/ARCHITECTURE_NOTES.md       | DRAFT READY |
-| ARC-22  | docs/TASK_BOARD.md               | DRAFT READY |
+| ARC-19  | docs/AI_MEMORY.md                | COMPLETED   |
+| ARC-20  | docs/AI_DEVELOPMENT_BLUEPRINT.md | COMPLETED   |
+| ARC-21  | docs/ARCHITECTURE_NOTES.md       | COMPLETED   |
+| ARC-22  | docs/TASK_BOARD.md               | COMPLETED   |
 | ARC-23  | docs/HANDOFF.md                  | COMPLETED   |
 | ARC-24  | docs/AI_PROMPT_LIBRARY.md        | COMPLETED   |
 | ARC-25  | docs/ReadMeFirst.md              | COMPLETED   |
@@ -199,8 +199,8 @@ The following documents must be aligned with the approved standalone white-label
 
 Additional reconstruction tasks:
 
-- [ ] ARC-28 – Review all project documentation for architectural consistency.
-- [ ] ARC-29 – Identify any remaining legacy multi-tenant instructions.
+- [x] ARC-28 – Review all project documentation for architectural consistency.
+- [x] ARC-29 – Identify any remaining legacy multi-tenant instructions.
 - [ ] ARC-30 – Verify repository documentation and Git status.
 - [ ] ARC-31 – Execute the revised AI workflow validation prompt.
 - [ ] ARC-32 – Confirm Architecture Version 2.0 reconstruction is complete.
@@ -224,13 +224,13 @@ Document statuses must be updated when these requirements are verified.
 
 Immediate next task:
 
-ARC-28 – Perform cross-document consistency review (IN PROGRESS).
+ARC-30 – Verify repository documentation and Git configuration.
 
-All nine replacement drafts have been prepared. Archive review found ARCHITECTURE_NOTES.md still at V1.3. The corrective V2.0 decision log and synchronized Handoff must be reviewed, saved and committed before ARC-28 can close.
+All nine V2.0 documents are committed. ARC-28 corrections were committed and pushed in 2d6ab46. ARC-29 searches found no active legacy instructions in the reported matches; historical references and safeguards are retained. No tracked files were listed under app, routes, database, config or tests. This is a targeted search, not a full source audit.
 
 The project must proceed through the remaining verification and reconstruction completion tasks before beginning Phase 3.
 
-HANDOFF.md synchronization must be completed during ARC-28.
+HANDOFF.md is synchronized with this review; verify this update before continuing.
 
 After reconstruction:
 
@@ -977,29 +977,27 @@ Current objectives:
 
 Current documentation progress:
 
-- AI_MEMORY.md – replacement draft prepared
-- AI_DEVELOPMENT_BLUEPRINT.md – replacement draft prepared
-- ARCHITECTURE_NOTES.md – V1.3 found in archive; corrective V2.0 replacement prepared, verification pending
+- AI_MEMORY.md – completed and committed (9fcaab4)
+- AI_DEVELOPMENT_BLUEPRINT.md – completed and committed (b2734eb)
+- ARCHITECTURE_NOTES.md – corrected to V2.0 and committed (2d6ab46)
 - TASK_BOARD.md – verified and under maintenance
-- HANDOFF.md – synchronized replacement prepared during ARC-28; verification pending
+- HANDOFF.md – ARC-28 correction committed; updated for ARC-30
 - AI_PROMPT_LIBRARY.md – completed and committed
 - ReadMeFirst.md – completed and committed
 - README.md – completed and committed
 - WORKFLOW_TEST_PROMPT.md – completed and committed
 
-All nine replacement drafts have been prepared. Archive review found ARCHITECTURE_NOTES.md still at V1.3. The corrective V2.0 decision log and synchronized Handoff must be reviewed, saved and committed before ARC-28 can close.
+All nine V2.0 documents are committed. ARC-28 corrections were committed and pushed in 2d6ab46. ARC-29 searches found no active legacy instructions in the reported matches; historical references and safeguards are retained. No tracked files were listed under app, routes, database, config or tests. This is a targeted search, not a full source audit.
 
 Outstanding verification tasks:
 
-- ARC-28 – Cross-document consistency review
-- ARC-29 – Identify remaining legacy instructions
 - ARC-30 – Repository and Git verification
 - ARC-31 – Execute revised AI workflow validation
 - ARC-32 – Confirm reconstruction completion
 
 Immediate next task:
 
-ARC-28 – Perform cross-document consistency review (IN PROGRESS).
+ARC-30 – Verify repository documentation and Git configuration.
 
 Next major development phase:
 
