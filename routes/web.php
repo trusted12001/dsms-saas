@@ -2,6 +2,7 @@
 
 use App\Auth\AccountAccess;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\DeveloperDashboardController;
 use App\Http\Middleware\EnsureAccountAccess;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +14,8 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
     Route::get('/home', fn () => redirect()->route(AccountAccess::destination(AccountAccess::role(auth()->user()))))->name('home');
-    foreach (['developer' => ['developer', 'Developer'], 'super-admin' => ['super-admin', 'Super Admin'], 'business' => ['app', 'Business']] as $key => [$path, $label]) {
+    Route::get('/developer', DeveloperDashboardController::class)->middleware('can:workspace.developer.access')->name('developer.home');
+    foreach ([ 'super-admin' => ['super-admin', 'Super Admin'], 'business' => ['app', 'Business']] as $key => [$path, $label]) {
         Route::view('/'.$path, 'auth.workspace', ['workspace' => $label])->middleware('can:workspace.'.$key.'.access')->name($key.'.home');
     }
 });

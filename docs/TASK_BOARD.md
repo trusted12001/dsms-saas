@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-Phase 3 MVP matrix and account schema approved; local authentication accepted. Finalize remaining applicable authorization and schema decisions before dependent features.
+CORE-13 accepted; commit closure. Next: approve applicable organization configuration, protected branding, logo storage and persistent theme decisions (BRD-06/07/12/13/14/19) before CORE-18–21 implementation.
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -493,7 +493,7 @@ Priority: Critical
 - [ ] CORE-10 – Implement initial Super Admin provisioning.
 - [x] CORE-11 – Implement workspace access middleware (initial routes verified).
 - [ ] CORE-12 – Implement approved authorization policies.
-- [ ] CORE-13 – Establish Developer Workspace layout.
+- [x] CORE-13 – Establish Developer Workspace layout (12 tests / 105 assertions; eight browser checks passed).
 - [ ] CORE-14 – Establish Administration Workspace layout.
 - [ ] CORE-15 – Establish Business Workspace layout.
 - [ ] CORE-16 – Implement user management.
@@ -505,7 +505,7 @@ Priority: Critical
 - [ ] CORE-22 – Implement ordinary business settings.
 - [ ] CORE-23 – Implement foundational audit mechanisms.
 - [ ] CORE-24 – Implement foundational dashboards and navigation.
-- [ ] CORE-25 – Test authentication and authorization (initial 10 tests / 92 assertions and six browser checks passed; comprehensive coverage pending).
+- [ ] CORE-25 – Test authentication and authorization (12 tests / 105 assertions and eight CORE-13 browser checks passed; comprehensive coverage pending).
 - [ ] CORE-26 – Test Developer privilege protection.
 - [ ] CORE-27 – Test branding and theme functionality.
 - [ ] CORE-28 – Verify independent installation behaviour.
@@ -979,13 +979,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-Phase 3 MVP matrix and account schema approved; local authentication accepted. Finalize remaining applicable authorization and schema decisions before dependent features.
+CORE-13 accepted; commit closure. Next: approve applicable organization configuration, protected branding, logo storage and persistent theme decisions (BRD-06/07/12/13/14/19) before CORE-18–21 implementation.
 
 Next major development phase:
 
-Developer Control Centre UI design and implementation, followed by protected branding and user administration.
+Organization configuration and protected branding (CORE-18–21), followed by user administration and remaining workspace implementation.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication accepted locally; closure pending commit.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication synchronized at 98f6207. CORE-13 accepted locally; closure pending commit.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 
