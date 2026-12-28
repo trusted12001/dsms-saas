@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-CORE-13 accepted; commit closure. Next: approve applicable organization configuration, protected branding, logo storage and persistent theme decisions (BRD-06/07/12/13/14/19) before CORE-18–21 implementation.
+CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. Next: approve applicable account provisioning and role assignment decisions, then implement Super Admin provisioning and user administration (CORE-10/16/17).
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -434,20 +434,20 @@ Priority: High
 - [ ] BRD-03 – Define environment configuration requirements.
 - [ ] BRD-04 – Finalize Developer account provisioning mechanism.
 - [ ] BRD-05 – Define initial Super Admin provisioning.
-- [ ] BRD-06 – Design organization settings structure.
-- [ ] BRD-07 – Define protected Developer-only settings.
+- [x] BRD-06 – Design organization settings structure.
+- [x] BRD-07 – Define protected Developer-only settings.
 - [ ] BRD-08 – Define ordinary business settings.
 - [x] BRD-09 – Select frontend stack (Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite, CSS variables).
 - [ ] BRD-10 – Design shared application layouts.
 - [ ] BRD-11 – Define four theme colour palettes.
-- [ ] BRD-12 – Design theme configuration mechanism.
-- [ ] BRD-13 – Design organization logo upload and storage.
-- [ ] BRD-14 – Define branding placement across application interfaces.
+- [x] BRD-12 – Design theme configuration mechanism.
+- [x] BRD-13 – Design organization logo upload and storage.
+- [x] BRD-14 – Define branding placement across application interfaces.
 - [ ] BRD-15 – Define branding requirements for receipts and invoices.
 - [ ] BRD-16 – Define accessibility and responsive design requirements.
 - [ ] BRD-17 – Define initial installation verification requirements.
 - [ ] BRD-18 – Establish minimum backup and update safety requirements.
-- [ ] BRD-19 – Reconcile organization settings design with the database schema.
+- [x] BRD-19 – Reconcile organization settings design with the database schema.
 - [ ] BRD-20 – Review and approve installation and branding architecture.
 
 #### Initial Theme Direction
@@ -498,16 +498,16 @@ Priority: Critical
 - [ ] CORE-15 – Establish Business Workspace layout.
 - [ ] CORE-16 – Implement user management.
 - [ ] CORE-17 – Implement protected role assignment.
-- [ ] CORE-18 – Implement organization configuration.
-- [ ] CORE-19 – Implement protected branding management.
-- [ ] CORE-20 – Implement secure logo management.
-- [ ] CORE-21 – Implement theme selection.
+- [x] CORE-18 – Implement organization configuration.
+- [x] CORE-19 – Implement protected branding management.
+- [x] CORE-20 – Implement secure logo management.
+- [x] CORE-21 – Implement theme selection.
 - [ ] CORE-22 – Implement ordinary business settings.
 - [ ] CORE-23 – Implement foundational audit mechanisms.
 - [ ] CORE-24 – Implement foundational dashboards and navigation.
 - [ ] CORE-25 – Test authentication and authorization (12 tests / 105 assertions and eight CORE-13 browser checks passed; comprehensive coverage pending).
 - [ ] CORE-26 – Test Developer privilege protection.
-- [ ] CORE-27 – Test branding and theme functionality.
+- [x] CORE-27 – Test branding and theme functionality.
 - [ ] CORE-28 – Verify independent installation behaviour.
 - [ ] CORE-29 – Review and approve core application foundation.
 
@@ -979,13 +979,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-CORE-13 accepted; commit closure. Next: approve applicable organization configuration, protected branding, logo storage and persistent theme decisions (BRD-06/07/12/13/14/19) before CORE-18–21 implementation.
+CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. Next: approve applicable account provisioning and role assignment decisions, then implement Super Admin provisioning and user administration (CORE-10/16/17).
 
 Next major development phase:
 
-Organization configuration and protected branding (CORE-18–21), followed by user administration and remaining workspace implementation.
+Super Admin provisioning and user administration (CORE-10/16/17), followed by remaining workspace implementation.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication synchronized at 98f6207. CORE-13 accepted locally; closure pending commit.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication synchronized at 98f6207. CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally; closure pending commit.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 

@@ -23,7 +23,7 @@ class DeveloperDashboardController extends Controller
         }
 
         return view('developer.dashboard', [
-            'theme' => $themes[config('dsms.theme')] ?? $themes['electric-fusion'],
+            'theme' => $themes[\App\Support\Organization::settings()->theme] ?? $themes['electric-fusion'],
             'connected' => $connected,
             'accounts' => $accounts,
             'driver' => (string) config('database.default'),

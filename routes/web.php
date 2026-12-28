@@ -1,11 +1,13 @@
 <?php
 
 use App\Auth\AccountAccess;
+use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DeveloperDashboardController;
 use App\Http\Middleware\EnsureAccountAccess;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/organization/logo', [OrganizationController::class, 'logo'])->name('organization.logo');
 Route::get('/', fn () => redirect()->route('login'));
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.login')->name('login');
@@ -15,6 +17,10 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
     Route::get('/home', fn () => redirect()->route(AccountAccess::destination(AccountAccess::role(auth()->user()))))->name('home');
     Route::get('/developer', DeveloperDashboardController::class)->middleware('can:workspace.developer.access')->name('developer.home');
+    Route::middleware(['can:workspace.developer.access', 'can:branding.manage'])->group(function () {
+        Route::get('/developer/organization', [OrganizationController::class, 'edit'])->name('developer.organization');
+        Route::put('/developer/organization', [OrganizationController::class, 'update'])->name('developer.organization.update');
+    });
     foreach ([ 'super-admin' => ['super-admin', 'Super Admin'], 'business' => ['app', 'Business']] as $key => [$path, $label]) {
         Route::view('/'.$path, 'auth.workspace', ['workspace' => $label])->middleware('can:workspace.'.$key.'.access')->name($key.'.home');
     }

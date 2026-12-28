@@ -17,13 +17,17 @@
 <body class="bg-slate-100 text-sm text-slate-900 antialiased" x-data="{ drawer:false, collapsed:false, notice:'', query:'' }" @keydown.escape.window="drawer=false; notice=''">
 <div class="min-h-dvh lg:flex">
     <div x-cloak x-show="drawer" @click="drawer=false" class="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" aria-hidden="true"></div>
-    @section('workspace-sidebar')
-            @include('components.navigation.sidebar')
-        @show
+    @hasSection('workspace-sidebar')
+        @yield('workspace-sidebar')
+    @else
+        @include('components.navigation.sidebar')
+    @endif
     <div class="min-w-0 flex-1">
-        @section('workspace-header')
+        @hasSection('workspace-header')
+            @yield('workspace-header')
+        @else
             @include('components.navigation.header')
-        @show
+        @endif
         <main class="mx-auto max-w-[1600px] space-y-3 p-3 sm:p-5">
             @yield('workspace-content')
         </main>

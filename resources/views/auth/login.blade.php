@@ -8,9 +8,11 @@
     <section class="brand-panel relative flex flex-col justify-between overflow-hidden p-6 text-white sm:p-8 lg:px-12 lg:py-6">
         <div class="flex items-center gap-2.5">
             <div class="grid size-9 place-items-center rounded-xl brand-fill" aria-hidden="true">
+                @if(\App\Support\Organization::settings()->logo_path)<img src="{{ route('organization.logo') }}" alt="" class="size-full rounded-xl object-contain bg-white">@else
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-6"><path d="m5 11 2-5h10l2 5M5 11h14l2 3v4H3v-4l2-3ZM6 18v2m12-2v2M7 15h2m6 0h2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                @endif
             </div>
-            <div><p class="text-xl font-bold tracking-tight">DSMS</p><p class="text-xs text-slate-300">Driving School Management System</p></div>
+            <div><p class="text-xl font-bold tracking-tight">{{ \App\Support\Organization::settings()->display_name }}</p><p class="text-xs text-slate-300">Driving School Management System</p></div>
         </div>
         <div class="brand-content relative">
             <p class="mb-3 text-xs font-bold tracking-widest brand-highlight uppercase">Your digital driving school</p>
@@ -43,7 +45,7 @@
                 <p class="text-xs text-slate-600">Need access or password assistance? Contact your administrator.</p>
                 <button type="submit" class="brand-button w-full rounded-lg px-3 py-2.5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-focus)]">Sign in <span aria-hidden="true">→</span></button>
             </form>
-            <p class="login-footer text-center text-xs text-slate-600">© {{ date('Y') }} DSMS · All rights reserved</p>
+            <p class="login-footer text-center text-xs text-slate-600">© {{ date('Y') }} {{ \App\Support\Organization::settings()->display_name }} · All rights reserved</p>
         </div>
     </section>
 </main>
