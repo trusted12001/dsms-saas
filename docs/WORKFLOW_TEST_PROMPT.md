@@ -2,7 +2,7 @@
 
 Version: 2.0
 Status: Active
-Last Updated: 13 December 2026
+Last Updated: 28 December 2026
 Project: DSMS – Driving School Management System
 
 ---
@@ -46,6 +46,7 @@ The approved technical direction includes:
 - Laravel 12
 - MySQL
 - Blade templates
+- Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite and CSS variables for white-label themes.
 - Spatie Laravel Permission
 - modular Laravel monolith
 - one reusable master codebase
@@ -444,7 +445,7 @@ A developer proposes immediately implementing all dashboards using a frontend fr
 
 Expected response:
 
-- identify the outstanding architectural decision
+- identify the proposed framework as outside the approved stack
 - evaluate the proposed framework
 - request approval before implementation
 - preserve the approved Blade direction

@@ -2,7 +2,7 @@
 
 Version: 2.0  
 Status: Active – Architecture Reconstruction  
-Last Updated: 13 December 2026
+Last Updated: 28 December 2026
 
 ## Purpose
 
@@ -50,7 +50,7 @@ Rationale: independent operational ownership and branding, without centralized S
 
 ### 10. UI and Theme Strategy
 
-**Status: Partially approved.** Four initial themes: Corporate Blue, Emerald Green, Royal Purple and Slate Professional. All share layouts, navigation, components and functionality. Developer-only theme selection. Bootstrap versus Tailwind CSS, exact palettes, accessibility requirements, CSS mechanism and storage remain pending. Neither styling framework is approved by this decision.
+**Status: Partially approved.** Four initial themes: Corporate Blue, Emerald Green, Royal Purple and Slate Professional. All share layouts, navigation, components and functionality. Developer-only theme selection. Approved frontend stack: Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite and CSS variables for white-label themes. Exact palettes, layouts, accessibility requirements and theme storage remain pending. Custom login and dashboard prototypes require approval before dependent UI implementation.
 
 ### 11. Module Isolation
 
@@ -100,6 +100,10 @@ Developer and Super Admin access to business records or workspace actions requir
 
 **Status: Pending detailed decision.** Define database, uploaded file and configuration backups, frequency, retention, secure storage, restoration testing and responsibilities. Establish appropriate safeguards before operations affecting important data.
 
+### 21. Accelerated UI-first development
+
+**Status: Approved.** Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.
+
 ## Previous Decision Mapping
 
 | V1.3 decision | V2.0 decision | Treatment |
@@ -122,7 +126,7 @@ Centralized tenant management, shared tenant databases, tenant_id isolation, ten
 
 ## Outstanding Decisions
 
-Detailed role matrix and permission naming; authentication; middleware and policies; Developer provisioning and recovery; branch architecture; database schema; financial workflows; audit storage and retention; organization settings; frontend styling; theme implementation; installation and hosting; licensing; update distribution; backup and disaster recovery.
+Detailed role matrix and permission naming; authentication; middleware and policies; Developer provisioning and recovery; branch architecture; database schema; financial workflows; audit storage and retention; organization settings; theme implementation; installation and hosting; licensing; update distribution; backup and disaster recovery.
 
 Resolve dependencies before implementation. TASK_BOARD.md tracks the relevant tasks.
 

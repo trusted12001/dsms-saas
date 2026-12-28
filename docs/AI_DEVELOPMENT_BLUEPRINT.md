@@ -2,7 +2,7 @@
 
 Version: 2.0
 Status: Active – Architecture Reconstruction
-Last Updated: 8 December 2026
+Last Updated: 28 December 2026
 Project: DSMS – Driving School Management System
 
 Note: AI sessions should begin with the Master Boot Prompt stored in `docs/AI_PROMPT_LIBRARY.md`.
@@ -117,7 +117,7 @@ Frontend:
 Blade templates
 
 Frontend Styling:
-Bootstrap or Tailwind CSS – pending final decision
+Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite and CSS variables for white-label themes.
 
 Database:
 MySQL
@@ -911,7 +911,7 @@ In Progress
 - Design installation workflow
 - Design organization settings
 - Design protected branding configuration
-- Select frontend styling framework
+- Implement approved frontend stack and approve interface prototypes
 - Design theme architecture
 - Define deployment requirements
 
@@ -1072,7 +1072,7 @@ Security, testing, and backup considerations must be addressed throughout develo
 - Financial transaction architecture
 - Audit trail implementation
 - Organization settings structure
-- Bootstrap vs Tailwind CSS
+- Exact UI layouts and theme palettes
 - Theme implementation
 - Hosting requirements
 - Installation workflow
@@ -1171,3 +1171,7 @@ DSMS is one reusable software product with multiple independent installations.
 Customization must be achieved through controlled configuration rather than separate codebases.
 
 Architecture must remain simple, secure, maintainable, and commercially practical.
+
+## Approved delivery approach
+
+Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.

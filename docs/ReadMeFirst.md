@@ -2,7 +2,7 @@
 
 Version: 2.0
 Status: Active
-Last Updated: 13 December 2026
+Last Updated: 28 December 2026
 Project: DSMS – Driving School Management System
 
 ---
@@ -432,7 +432,7 @@ All themes must share the same application functionality, layouts, navigation, a
 
 Detailed colour palettes and theme implementation mechanisms remain subject to architectural approval.
 
-Do not assume that Bootstrap or Tailwind CSS has been selected unless confirmed in ARCHITECTURE_NOTES.md.
+Tailwind CSS is approved; use the frontend stack in ARCHITECTURE_NOTES.md.
 
 Prefer configuration-driven customization over organization-specific source code changes.
 
@@ -1103,3 +1103,7 @@ The current development position must always be obtained from TASK_BOARD.md and 
 Do not rely on temporary task information embedded in onboarding instructions.
 
 When in doubt, review the approved architecture before proceeding.
+
+## Approved delivery approach
+
+Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.

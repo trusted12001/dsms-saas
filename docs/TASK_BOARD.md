@@ -2,7 +2,7 @@
 
 Version: 2.0
 Status: Active – Architecture Reconstruction
-Last Updated: 13 December 2026
+Last Updated: 28 December 2026
 Project: DSMS – Driving School Management System
 
 ---
@@ -201,7 +201,7 @@ Additional reconstruction tasks:
 
 - [x] ARC-28 – Review all project documentation for architectural consistency.
 - [x] ARC-29 – Identify any remaining legacy multi-tenant instructions.
-- [ ] ARC-30 – Verify repository documentation and Git status.
+- [x] ARC-30 – Verify repository documentation and Git status.
 - [ ] ARC-31 – Execute the revised AI workflow validation prompt.
 - [ ] ARC-32 – Confirm Architecture Version 2.0 reconstruction is complete.
 
@@ -222,26 +222,11 @@ Document statuses must be updated when these requirements are verified.
 
 ### 6.1 Complete Architecture Reconstruction
 
-Immediate next task:
+ARC-30 essential checks passed: clean main at c94f2ef, nine documents, local relative links resolve, no Laravel installation, Composer updated. GitHub rendering and live database connection remain unverified; repository rename deferred. ARC-31 current-session validation completed; independent fresh-session check pending. ARC-32 closes after that check and developer acceptance.
 
-ARC-30 – Verify repository documentation and Git configuration.
+Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.
 
-All nine V2.0 documents are committed. ARC-28 corrections were committed and pushed in 2d6ab46. ARC-29 searches found no active legacy instructions in the reported matches; historical references and safeguards are retained. No tracked files were listed under app, routes, database, config or tests. This is a targeted search, not a full source audit.
-
-The project must proceed through the remaining verification and reconstruction completion tasks before beginning Phase 3.
-
-HANDOFF.md is synchronized with this review; verify this update before continuing.
-
-After reconstruction:
-
-- perform a cross-document consistency review
-- verify that superseded architecture is no longer presented as active
-- validate the revised AI collaboration workflow
-- verify the repository state
-- update the Task Board
-- commit the completed reconstruction
-
-Do not resume detailed authorization design until the architecture reconstruction has been verified.
+First implementation task after closure: CORE-01 – install and verify clean Laravel foundation without overwriting documentation. UI prototypes follow; AUTH and DB decisions precede dependent implementation.
 
 ---
 
@@ -282,7 +267,7 @@ The revised matrix must reflect Architecture Version 2.0.
 
 The development roadmap consists of ten phases.
 
-Each phase must satisfy its applicable completion requirements before dependent implementation work begins.
+Each phase must satisfy its applicable completion requirements before dependent implementation work begins. The approved accelerated sequence permits clean framework scaffolding and non-production UI prototypes before detailed domain design; phase IDs remain unchanged.
 
 ---
 
@@ -446,7 +431,7 @@ Priority: High
 - [ ] BRD-06 – Design organization settings structure.
 - [ ] BRD-07 – Define protected Developer-only settings.
 - [ ] BRD-08 – Define ordinary business settings.
-- [ ] BRD-09 – Select Bootstrap or Tailwind CSS.
+- [x] BRD-09 – Select frontend stack (Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite, CSS variables).
 - [ ] BRD-10 – Design shared application layouts.
 - [ ] BRD-11 – Define four theme colour palettes.
 - [ ] BRD-12 – Design theme configuration mechanism.
@@ -728,7 +713,7 @@ The following architectural and business decisions require further review.
 | Receipt and invoice numbering         | FIN-03           | Relevant database and financial implementation |
 | Audit trail structure                 | DB-13            | Audit implementation                           |
 | Organization settings structure       | BRD-06           | Configuration implementation                   |
-| Bootstrap vs Tailwind CSS             | BRD-09           | UI implementation                              |
+| Exact UI layouts and palettes          | BRD-10/11        | UI implementation                              |
 | Theme implementation                  | BRD-12           | Branding implementation                        |
 | Hosting requirements                  | BRD-02           | Deployment preparation                         |
 | Software ownership and licensing      | DEP-13           | Commercial distribution                        |
@@ -991,17 +976,16 @@ All nine V2.0 documents are committed. ARC-28 corrections were committed and pus
 
 Outstanding verification tasks:
 
-- ARC-30 – Repository and Git verification
 - ARC-31 – Execute revised AI workflow validation
 - ARC-32 – Confirm reconstruction completion
 
 Immediate next task:
 
-ARC-30 – Verify repository documentation and Git configuration.
+ARC-31 – Independent fresh-session workflow check; then ARC-32 closure.
 
 Next major development phase:
 
-Phase 3 – Authorization Architecture.
+Accelerated core foundation and UI prototypes, followed by Phase 3 authorization design before dependent implementation.
 
 Phase 2 must not be marked as completed until the applicable reconstruction and verification requirements have been satisfied.
 

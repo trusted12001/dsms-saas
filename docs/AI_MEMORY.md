@@ -2,7 +2,7 @@
 
 Version: 2.0
 Status: Active
-Last Updated: 8 December 2026
+Last Updated: 28 December 2026
 
 This file contains the essential context for AI sessions working on DSMS.
 
@@ -97,7 +97,7 @@ Version Control:
 Git and GitHub
 
 Frontend Styling Framework:
-Pending architectural decision
+Tailwind CSS, Alpine.js, Lucide Icons, Chart.js, Vite and CSS variables for white-label themes.
 
 ---
 
@@ -522,7 +522,7 @@ The following areas require further architectural design and approval:
 - financial transaction architecture
 - organization settings structure
 - theme implementation strategy
-- frontend styling framework
+- exact UI layouts and theme palettes
 - installation and deployment workflow
 - software licensing and ownership protection
 - software update distribution
@@ -579,3 +579,7 @@ DSMS is one software product with multiple independent installations.
 It is not a centralized multi-tenant SaaS platform.
 
 Every architectural and implementation decision must respect this distinction.
+
+## Approved delivery approach
+
+Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.
