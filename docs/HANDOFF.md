@@ -15,10 +15,10 @@ This is a living document and must be updated after significant development sess
 Date: 28 December 2026
 Architecture Version: 2.0
 Current Phase: Phase 6 – Core Application Implementation (accelerated foundation only)
-Current Task: UI-03 closure and synchronization (non-production)
-Next Task: CORE-03 database configuration preparation and applicable architecture decisions
+Current Task: CORE-03 documentation closure and synchronization
+Next Task: Phase 3 authorization design and applicable schema decisions
 
-UI-03 shared frontend foundation accepted. User confirmed four themes and login/dashboard regression, including phone search and mobile phone display. Blade cache, Vite build (68 modules, 1.85s) and two baseline tests passed. Theme selection uses server-side configuration temporarily; persistent Developer branding, production authorization and full accessibility audit remain pending. Approved operational UI standard: prioritize student registration, payment collection and part-payment top-ups; show outstanding student balances above charts; use relevant Lucide navigation icons. Search by phone number, name or unique student ID (in that priority order), with a dedicated phone column on desktop and phone beneath the name on small screens. Keep ID beneath the name and monetary values right-aligned. Dashboard scrolling is acceptable. Payments must preserve separate transaction records and audit history; prototype data is illustrative only.
+CORE-03 verified locally: MariaDB 10.4.32, mariadb driver, PHP intl enabled, db:show successful, three default migrations ran, nine DSMS tables confirmed and two baseline tests passed. Local root access is temporary; a dedicated DSMS account is recommended before business implementation. Production MySQL compatibility remains unverified. UI-03 shared frontend foundation accepted. User confirmed four themes and login/dashboard regression, including phone search and mobile phone display. Blade cache, Vite build (68 modules, 1.85s) and two baseline tests passed. Theme selection uses server-side configuration temporarily; persistent Developer branding, production authorization and full accessibility audit remain pending. Approved operational UI standard: prioritize student registration, payment collection and part-payment top-ups; show outstanding student balances above charts; use relevant Lucide navigation icons. Search by phone number, name or unique student ID (in that priority order), with a dedicated phone column on desktop and phone beneath the name on small screens. Keep ID beneath the name and monetary values right-aligned. Dashboard scrolling is acceptable. Payments must preserve separate transaction records and audit history; prototype data is illustrative only.
 
 ---
 
@@ -348,7 +348,7 @@ Accelerated UI-first workflow (approved 28 December 2026): install a clean Larav
 
 ## 13. Recommended Next Task
 
-CORE-03 database configuration preparation after UI-03 synchronization; approve applicable database decisions first. Complete Phase 3 authorization design before dependent implementation.
+Complete Phase 3 authorization design and approve applicable schema decisions before dependent implementation.
 
 ---
 
@@ -512,13 +512,13 @@ Hiding interface elements must never be considered sufficient authorization.
 
 ## 19. Files Created or Updated During Reconstruction
 
-All nine baseline documents were committed at be30be1; reconstruction closure was committed and synchronized at f085cbb. The obsolete V1.3 decision log was corrected in 2d6ab46. ARC-29 search results support retaining historical references. CORE-01 was committed and synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. This update records UI-03 acceptance. GitHub rendering and live database connectivity remain unverified.
+All nine baseline documents were committed at be30be1; reconstruction closure was committed and synchronized at f085cbb. The obsolete V1.3 decision log was corrected in 2d6ab46. ARC-29 search results support retaining historical references. CORE-01 was committed and synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. This update records CORE-03 local database verification. GitHub rendering and production database compatibility remain unverified.
 
 ---
 
 ## 20. Git and Repository Handoff
 
-Last confirmed synchronized commit: 2a27c68 on main at https://github.com/trusted12001/dsms-saas. UI-03 foundation and status edits are pending commit. Verify live repository state locally.
+Last confirmed synchronized commit: 2997258 on main at https://github.com/trusted12001/dsms-saas. CORE-03 documentation closure is pending commit. Verify live repository state locally.
 
 Before continuing, verify `git status`, `git branch --show-current`, `git log -5 --oneline`, and `git remote -v`. Review staged changes before committing. Do not discard another developer's work.
 
@@ -526,7 +526,7 @@ Before continuing, verify `git status`, `git branch --show-current`, `git log -5
 
 ## 21. Resume From Here
 
-Read ReadMeFirst.md, then the current project documentation and Master Boot Prompt. Confirm the architecture, phase, task, dependencies and repository state. After UI-03 commit and synchronization, prepare CORE-03 and approve applicable database decisions; complete Phase 3 authorization design before dependent implementation; follow TASK_BOARD.md. Identify conflicts explicitly. Do not implement obsolete tenancy or premature production features.
+Read ReadMeFirst.md, then the current project documentation and Master Boot Prompt. Confirm the architecture, phase, task, dependencies and repository state. After CORE-03 closure and synchronization, complete Phase 3 authorization design and approve applicable schema decisions before dependent implementation; follow TASK_BOARD.md. Identify conflicts explicitly. Do not implement obsolete tenancy or premature production features.
 
 ---
 
