@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-Custom login interface prototype (ACTIVE after CORE-02 synchronization; non-production).
+Master dashboard prototype (UI-02; ACTIVE after UI-01 synchronization; non-production).
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -224,11 +224,13 @@ Document statuses must be updated when these requirements are verified.
 
 ### 6.1 Begin Core Foundation
 
+Approved UI standard (28 December 2026): Vibrant Tech palettes Electric Fusion (default), Cyber Mint, Neon Aurora and Solar Pulse; Developer alone selects or customizes installation branding to match the school logo. No school-user theme switcher. Compact responsive layouts at normal 100% zoom, also supporting 90%; entry screens fit ordinary viewports without scrolling, with natural scrolling allowed for keyboards, accessibility enlargement and unusually small screens. UI-01 desktop 90%/100%, mobile 400 × 554, password toggle and two baseline tests passed. Exact tablet targets remain unverified. Prototype is local-only; no credential processing or production authentication.
+
 ARC-30 essential checks passed: clean main at c94f2ef, nine documents, local relative links resolve, no Laravel installation, Composer updated. GitHub rendering and live database connection remain unverified; repository rename deferred. Independent readiness validation of all nine documents at be30be1 passed and developer approval was obtained. The targeted methodology and CSS decision corrections have been verified; ARC-31 and ARC-32 are complete. Closure committed and synchronized at f085cbb.
 
 Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.
 
-CORE-01 verified: Laravel 12.78.0, PHP 8.2.12, three default SQLite migrations, two passing tests, Composer platform checks, browser access and Git exclusions. CORE-02 verified: approved frontend packages installed, production build passed, npm audit reported zero vulnerabilities, and generated assets excluded. Next active work: custom login and master dashboard prototypes; AUTH and DB decisions precede dependent implementation.
+CORE-01 verified: Laravel 12.78.0, PHP 8.2.12, three default SQLite migrations, two passing tests, Composer platform checks, browser access and Git exclusions. CORE-02 verified: approved frontend packages installed, production build passed, npm audit reported zero vulnerabilities, and generated assets excluded. UI-01 login prototype accepted. Next active work: master dashboard prototype; AUTH and DB decisions precede dependent implementation.
 
 ---
 
@@ -476,6 +478,8 @@ Priority: Critical
 
 - [x] CORE-01 – Verify Laravel project environment.
 - [x] CORE-02 – Configure approved application dependencies.
+- [x] UI-01 – Local login prototype: visual acceptance and password toggle verified.
+- [ ] UI-02 – Local master dashboard prototype (ACTIVE after UI-01 synchronization).
 - [ ] CORE-03 – Configure database connection.
 - [ ] CORE-04 – Create approved database migrations.
 - [ ] CORE-05 – Establish base models and relationships.
@@ -953,8 +957,8 @@ Standalone, configurable, white-label Laravel 12 modular monolith.
 
 Current objectives:
 
-- commit verified CORE-02 dependencies and closure
-- prepare custom login and master dashboard prototypes
+- commit verified UI-01 login prototype and closure
+- prepare master dashboard prototype (UI-02)
 
 Laravel 12.78.0 is installed and verified locally; DSMS business functionality is not implemented. Frontend production asset compilation passed; MySQL connectivity remains unverified.
 
@@ -964,7 +968,7 @@ Current documentation progress:
 - AI_DEVELOPMENT_BLUEPRINT.md – completed and committed (b2734eb)
 - ARCHITECTURE_NOTES.md – corrected to V2.0 and committed (2d6ab46)
 - TASK_BOARD.md – verified and under maintenance
-- HANDOFF.md – updated for CORE-02 closure
+- HANDOFF.md – updated for UI-01 closure
 - AI_PROMPT_LIBRARY.md – completed and committed
 - ReadMeFirst.md – completed and committed
 - README.md – completed and committed
@@ -976,13 +980,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-Custom login interface prototype (ACTIVE after CORE-02 synchronization; non-production).
+Master dashboard prototype (UI-02; ACTIVE after UI-01 synchronization; non-production).
 
 Next major development phase:
 
 Accelerated core foundation and UI prototypes, followed by Phase 3 authorization design before dependent implementation.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. Commit and synchronize CORE-02 before beginning UI prototypes.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. Commit and synchronize UI-01 before beginning UI-02.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 
