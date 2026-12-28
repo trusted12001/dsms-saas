@@ -11,7 +11,7 @@ Project: DSMS – Driving School Management System
 
 This document establishes the standard workflow validation and application testing procedures for DSMS.
 
-DSMS follows a structured, architecture-first, documentation-driven, AI-assisted development methodology.
+DSMS follows the approved accelerated UI-first, AI-assisted MVP methodology: clean Laravel scaffolding, approved login and master dashboard prototypes, reusable UI components and themes, then incremental production implementation with applicable architecture approvals and testing.
 
 Validation must establish that:
 
@@ -237,7 +237,7 @@ Answer the following questions using the available project documentation.
 
 22. How should organization-specific customization be achieved?
 
-23. Has the frontend styling framework been finalized?
+23. What frontend styling framework and supporting stack have been approved?
 
 24. What installation-specific information must be preserved during updates?
 
@@ -363,7 +363,7 @@ It must not be used as a substitute for reviewing current project documentation.
 | Protected branding           | Organization name, logo, and selected theme |
 | Protected branding authority | Authorized Developer                        |
 | Financial direction          | Accurate, consistent, traceable, auditable  |
-| Development methodology      | Architecture-first and incremental          |
+| Development methodology      | Accelerated UI-first and incremental        |
 | Task authority               | TASK_BOARD.md                               |
 | Architecture authority       | ARCHITECTURE_NOTES.md                       |
 | Continuation guidance        | HANDOFF.md                                  |

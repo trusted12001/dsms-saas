@@ -1,7 +1,7 @@
 # DSMS Task Board
 
 Version: 2.0
-Status: Active – Architecture Reconstruction
+Status: Active – Core Foundation
 Last Updated: 28 December 2026
 Project: DSMS – Driving School Management System
 
@@ -177,9 +177,11 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
+CORE-01 – Verify Laravel project environment (ACTIVE; installation not started).
+
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
-Status: IN PROGRESS
+Status: COMPLETED – closure commit pending
 
 Priority: Critical
 
@@ -202,8 +204,8 @@ Additional reconstruction tasks:
 - [x] ARC-28 – Review all project documentation for architectural consistency.
 - [x] ARC-29 – Identify any remaining legacy multi-tenant instructions.
 - [x] ARC-30 – Verify repository documentation and Git status.
-- [ ] ARC-31 – Execute the revised AI workflow validation prompt.
-- [ ] ARC-32 – Confirm Architecture Version 2.0 reconstruction is complete.
+- [x] ARC-31 – Execute the revised AI workflow validation prompt.
+- [x] ARC-32 – Confirm Architecture Version 2.0 reconstruction is complete.
 
 Completion requirements for each document:
 
@@ -220,19 +222,19 @@ Document statuses must be updated when these requirements are verified.
 
 ## 6. Next
 
-### 6.1 Complete Architecture Reconstruction
+### 6.1 Begin Core Foundation
 
-ARC-30 essential checks passed: clean main at c94f2ef, nine documents, local relative links resolve, no Laravel installation, Composer updated. GitHub rendering and live database connection remain unverified; repository rename deferred. ARC-31 current-session validation completed; independent fresh-session check pending. ARC-32 closes after that check and developer acceptance.
+ARC-30 essential checks passed: clean main at c94f2ef, nine documents, local relative links resolve, no Laravel installation, Composer updated. GitHub rendering and live database connection remain unverified; repository rename deferred. Independent readiness validation of all nine documents at be30be1 passed and developer approval was obtained. The targeted methodology and CSS decision corrections have been verified; ARC-31 and ARC-32 are complete. Closure commit and synchronization remain pending.
 
 Accelerated UI-first workflow (approved 28 December 2026): install a clean Laravel 12 foundation, prototype and approve the custom login and master dashboard, establish reusable UI components and themes, then implement authentication, authorization, workspaces and business modules incrementally. Approve each dependent architecture decision before implementation. Use concise reviews and incremental documentation; retain security, financial integrity and testing safeguards. Prototype data is illustrative only.
 
-First implementation task after closure: CORE-01 – install and verify clean Laravel foundation without overwriting documentation. UI prototypes follow; AUTH and DB decisions precede dependent implementation.
+Immediate active implementation task: CORE-01 – install and verify clean Laravel foundation without overwriting documentation. UI prototypes follow; AUTH and DB decisions precede dependent implementation.
 
 ---
 
 ### 6.2 Roles and Permissions Matrix
 
-Status: NEXT AFTER ARCHITECTURE RECONSTRUCTION
+Status: PLANNED – before dependent authorization implementation
 
 Priority: Critical
 
@@ -294,7 +296,7 @@ The original foundation remains valid except where explicitly superseded.
 
 ### Phase 2 – Architecture Version 2.0 Reconstruction
 
-Status: IN PROGRESS
+Status: COMPLETED – closure commit pending
 
 Reference:
 
@@ -466,13 +468,13 @@ Priority: High
 
 ### Phase 6 – Core Application Implementation
 
-Status: PLANNED
+Status: ACTIVE – CORE-01 only
 
 Priority: Critical
 
 #### Tasks
 
-- [ ] CORE-01 – Verify Laravel project environment.
+- [ ] CORE-01 – Verify Laravel project environment. (ACTIVE)
 - [ ] CORE-02 – Configure approved application dependencies.
 - [ ] CORE-03 – Configure database connection.
 - [ ] CORE-04 – Create approved database migrations.
@@ -720,7 +722,7 @@ The following architectural and business decisions require further review.
 | Software update distribution          | DEP-04 / DEP-05  | Production release                             |
 | Backup and recovery strategy          | DEP-07 / DEP-09  | Production deployment                          |
 
-These are outstanding decisions, not necessarily blockers to the current documentation reconstruction phase.
+These are outstanding decisions, not necessarily blockers to the current core foundation task.
 
 ---
 
@@ -939,11 +941,11 @@ During Architecture Version 2.0 reconstruction, identify conflicting legacy inst
 
 Phase:
 
-Phase 2 – Architecture Version 2.0 Reconstruction
+Phase 6 – Core Application Implementation (accelerated foundation only)
 
 Status:
 
-IN PROGRESS – VERIFICATION STAGE
+ACTIVE – CORE-01; Phase 2 complete, closure commit pending
 
 Architecture:
 
@@ -951,14 +953,11 @@ Standalone, configurable, white-label Laravel 12 modular monolith.
 
 Current objectives:
 
-- verify all reconstructed project documents
-- establish cross-document consistency
-- synchronize HANDOFF.md with verified project progress
-- identify remaining obsolete multi-tenant instructions
-- verify repository documentation and Git configuration
-- execute formal AI workflow validation
-- resolve significant validation findings
-- prepare for detailed authorization architecture
+- commit approved reconstruction closure
+- verify and install clean Laravel 12 foundation under CORE-01 without overwriting documentation
+- prepare custom login and master dashboard prototypes after CORE-01
+
+Laravel and application functionality have not yet been implemented.
 
 Current documentation progress:
 
@@ -966,28 +965,25 @@ Current documentation progress:
 - AI_DEVELOPMENT_BLUEPRINT.md – completed and committed (b2734eb)
 - ARCHITECTURE_NOTES.md – corrected to V2.0 and committed (2d6ab46)
 - TASK_BOARD.md – verified and under maintenance
-- HANDOFF.md – ARC-28 correction committed; updated for ARC-30
+- HANDOFF.md – updated for reconstruction closure
 - AI_PROMPT_LIBRARY.md – completed and committed
 - ReadMeFirst.md – completed and committed
 - README.md – completed and committed
 - WORKFLOW_TEST_PROMPT.md – completed and committed
 
-All nine V2.0 documents are committed. ARC-28 corrections were committed and pushed in 2d6ab46. ARC-29 searches found no active legacy instructions in the reported matches; historical references and safeguards are retained. No tracked files were listed under app, routes, database, config or tests. This is a targeted search, not a full source audit.
+All nine V2.0 baseline documents are committed at be30be1; closure edits are pending commit. ARC-28 corrections were committed and pushed in 2d6ab46. ARC-29 searches found no active legacy instructions in the reported matches; historical references and safeguards are retained. No tracked files were listed under app, routes, database, config or tests. This is a targeted search, not a full source audit.
 
-Outstanding verification tasks:
-
-- ARC-31 – Execute revised AI workflow validation
-- ARC-32 – Confirm reconstruction completion
+Reconstruction verification: ARC-31 and ARC-32 complete; closure commit and synchronization pending.
 
 Immediate next task:
 
-ARC-31 – Independent fresh-session workflow check; then ARC-32 closure.
+CORE-01 – Verify Laravel project environment (ACTIVE).
 
 Next major development phase:
 
 Accelerated core foundation and UI prototypes, followed by Phase 3 authorization design before dependent implementation.
 
-Phase 2 must not be marked as completed until the applicable reconstruction and verification requirements have been satisfied.
+Phase 2 verification requirements have been satisfied; commit and synchronize the closure before beginning CORE-01.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 

@@ -11,7 +11,7 @@ Project: DSMS – Driving School Management System
 
 This document is the official starting point for developers and AI assistants working on DSMS.
 
-DSMS uses a structured, documentation-driven, AI-assisted development methodology.
+DSMS uses an accelerated UI-first, AI-assisted MVP development methodology with concise reviews and incremental documentation.
 
 Every developer and AI assistant must understand the approved architecture, current development phase, relevant business requirements, and outstanding tasks before making changes.
 
@@ -588,9 +588,11 @@ Use the specialized prompts in AI_PROMPT_LIBRARY.md for feature design, database
 
 ---
 
-## Step 11 — Follow Architecture-First Development
+## Step 11 — Follow Accelerated UI-First Development
 
 Significant architectural decisions must be discussed and approved before production implementation.
+
+Use concise reviews and resolve decisions before dependent production implementation. Clean Laravel scaffolding and non-production login and master dashboard prototypes may precede detailed domain design.
 
 The recommended decision process is:
 
@@ -632,7 +634,7 @@ Before implementation:
 - identify financial implications
 - identify testing requirements
 
-A typical implementation sequence may include:
+After approval of the relevant UI prototype and applicable architecture dependencies, a typical production implementation sequence may include:
 
 1. Database migrations.
 2. Models and relationships.

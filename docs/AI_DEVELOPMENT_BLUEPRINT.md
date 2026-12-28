@@ -225,7 +225,7 @@ Theme configuration must be centrally managed within the application.
 
 Only an authorized Developer may change the active theme.
 
-Final colour palettes, accessibility requirements, CSS framework selection, and theme implementation details will be defined during UI architecture design.
+Tailwind CSS is approved. Final colour palettes, accessibility requirements, and theme implementation details will be defined during UI architecture design.
 
 ---
 

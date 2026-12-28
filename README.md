@@ -340,7 +340,7 @@ Application-level authorization does not replace appropriate hosting, server, an
 
 ## 🤖 AI-Assisted Development
 
-DSMS uses a structured, documentation-driven, AI-assisted development methodology.
+DSMS uses an accelerated UI-first, AI-assisted MVP development methodology with concise reviews and incremental documentation.
 
 AI assistants support:
 
@@ -443,7 +443,7 @@ The roadmap describes the intended development sequence and does not indicate th
 
 **Architecture: Version 2.0**
 
-DSMS is following an architecture-first development approach.
+DSMS follows the approved accelerated UI-first development approach. Laravel and application functionality have not yet been implemented.
 
 The standalone white-label architectural direction has been approved.
 
@@ -462,13 +462,13 @@ For current progress, consult:
 
 DSMS development is guided by the following principles:
 
-- architecture-first development
+- accelerated UI-first development with approved architecture dependencies
 - modular application design
 - incremental implementation
 - configuration-driven customization
 - financial integrity
 - secure authorization
-- comprehensive documentation
+- concise, incremental documentation
 - controlled AI-assisted development
 - testing and verification
 - effective developer collaboration
