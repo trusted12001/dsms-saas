@@ -1,9 +1,21 @@
 <?php
 
+use App\Auth\AccountAccess;
+use App\Http\Controllers\LoginController;
+use App\Http\Middleware\EnsureAccountAccess;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', fn () => redirect()->route('login'));
+Route::middleware('guest')->group(function () {
+    Route::view('/login', 'auth.login')->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:30,1')->name('login.store');
+});
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
+    Route::get('/home', fn () => redirect()->route(AccountAccess::destination(AccountAccess::role(auth()->user()))))->name('home');
+    foreach (['developer' => ['developer', 'Developer'], 'super-admin' => ['super-admin', 'Super Admin'], 'business' => ['app', 'Business']] as $key => [$path, $label]) {
+        Route::view('/'.$path, 'auth.workspace', ['workspace' => $label])->middleware('can:workspace.'.$key.'.access')->name($key.'.home');
+    }
 });
 
 if (app()->environment('local')) {

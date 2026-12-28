@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-Phase 3 MVP matrix approved; finalize remaining authorization and applicable schema decisions before dependent implementation.
+Phase 3 MVP matrix and account schema approved; local authentication accepted. Finalize remaining applicable authorization and schema decisions before dependent features.
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -472,7 +472,7 @@ Priority: High
 
 ### Phase 6 – Core Application Implementation
 
-Status: ACTIVE – non-production UI prototypes (CORE-01 and CORE-02 complete)
+Status: ACTIVE – local MVP authentication accepted; production safeguards pending
 
 Priority: Critical
 
@@ -486,12 +486,12 @@ Priority: Critical
 - [x] CORE-03 – Configure database connection (local MariaDB verified).
 - [ ] CORE-04 – Create approved database migrations.
 - [ ] CORE-05 – Establish base models and relationships.
-- [ ] CORE-06 – Configure authentication.
-- [ ] CORE-07 – Configure Spatie Laravel Permission.
-- [ ] CORE-08 – Implement role and permission seeders.
-- [ ] CORE-09 – Implement secure Developer account provisioning.
+- [x] CORE-06 – Configure authentication (local MVP; production MFA and recovery pending).
+- [x] CORE-07 – Configure Spatie Laravel Permission.
+- [x] CORE-08 – Implement role and permission seeders.
+- [ ] CORE-09 – Implement secure Developer account provisioning (local interactive command verified; production provisioning pending).
 - [ ] CORE-10 – Implement initial Super Admin provisioning.
-- [ ] CORE-11 – Implement workspace access middleware.
+- [x] CORE-11 – Implement workspace access middleware (initial routes verified).
 - [ ] CORE-12 – Implement approved authorization policies.
 - [ ] CORE-13 – Establish Developer Workspace layout.
 - [ ] CORE-14 – Establish Administration Workspace layout.
@@ -505,7 +505,7 @@ Priority: Critical
 - [ ] CORE-22 – Implement ordinary business settings.
 - [ ] CORE-23 – Implement foundational audit mechanisms.
 - [ ] CORE-24 – Implement foundational dashboards and navigation.
-- [ ] CORE-25 – Test authentication and authorization.
+- [ ] CORE-25 – Test authentication and authorization (initial 10 tests / 92 assertions and six browser checks passed; comprehensive coverage pending).
 - [ ] CORE-26 – Test Developer privilege protection.
 - [ ] CORE-27 – Test branding and theme functionality.
 - [ ] CORE-28 – Verify independent installation behaviour.
@@ -979,13 +979,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-Phase 3 MVP matrix approved; finalize remaining authorization and applicable schema decisions before dependent implementation.
+Phase 3 MVP matrix and account schema approved; local authentication accepted. Finalize remaining applicable authorization and schema decisions before dependent features.
 
 Next major development phase:
 
-Accelerated core foundation and UI prototypes, followed by Phase 3 authorization design before dependent implementation.
+Developer Control Centre UI design and implementation, followed by protected branding and user administration.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication accepted locally; closure pending commit.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 

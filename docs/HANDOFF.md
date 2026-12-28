@@ -14,11 +14,11 @@ This is a living document and must be updated after significant development sess
 
 Date: 28 December 2026
 Architecture Version: 2.0
-Current Phase: Phase 6 – Core Application Implementation (accelerated foundation only)
-Current Task: Phase 3 account and permission foundation (local verification pending)
-Next Task: verify account migration, seed roles and permissions, run tests; then secure account provisioning and authentication
+Current Phase: Phase 6 – Core Application Implementation (local MVP; Phase 3 dependent decisions remain open)
+Current Task: Functional authentication accepted locally; closure pending commit
+Next Task: Design Developer Control Centre using approved shared UI; then implement protected branding and user administration
 
-Spatie 6.25.0 installed, permission migration verified, email-validator upgraded to 4.0.7 with clean Composer audit. Account security decisions approved. Foundation patch adds account fields, role catalogue, permission seeder and tests; local execution pending. CORE-03 verified locally: MariaDB 10.4.32, mariadb driver, PHP intl enabled, db:show successful, three default migrations ran, nine DSMS tables confirmed and two baseline tests passed. Local root access is temporary; a dedicated DSMS account is recommended before business implementation. Production MySQL compatibility remains unverified. UI-03 shared frontend foundation accepted. User confirmed four themes and login/dashboard regression, including phone search and mobile phone display. Blade cache, Vite build (68 modules, 1.85s) and two baseline tests passed. Theme selection uses server-side configuration temporarily; persistent Developer branding, production authorization and full accessibility audit remain pending. Approved operational UI standard: prioritize student registration, payment collection and part-payment top-ups; show outstanding student balances above charts; use relevant Lucide navigation icons. Search by phone number, name or unique student ID (in that priority order), with a dedicated phone column on desktop and phone beneath the name on small screens. Keep ID beneath the name and monetary values right-aligned. Dashboard scrolling is acceptable. Payments must preserve separate transaction records and audit history; prototype data is illustrative only.
+Spatie 6.25.0 installed, permission migration verified, email-validator upgraded to 4.0.7 with clean Composer audit. Account security decisions approved. Account and permission foundation verified and synchronized at b1bc75f: six roles, 26 permissions, five migrations. Functional login accepted locally: ten tests, 92 assertions, six browser checks, all three Developer workspace routes, Vite build 1.14s and clean Composer audit. Local-only Developer provisioning, session login/logout, throttling and account eligibility checks implemented. Workspace pages are placeholders. Production MFA, recovery, proactive session deletion, persistent audit logging and Role Preview/Support Mode remain pending. CORE-03 verified locally: MariaDB 10.4.32, mariadb driver, PHP intl enabled, db:show successful, three default migrations ran, nine DSMS tables confirmed and two baseline tests passed. Local root access is temporary; a dedicated DSMS account is recommended before business implementation. Production MySQL compatibility remains unverified. UI-03 shared frontend foundation accepted. User confirmed four themes and login/dashboard regression, including phone search and mobile phone display. Blade cache, Vite build (68 modules, 1.85s) and two baseline tests passed. Theme selection uses server-side configuration temporarily; persistent Developer branding, production authorization and full accessibility audit remain pending. Approved operational UI standard: prioritize student registration, payment collection and part-payment top-ups; show outstanding student balances above charts; use relevant Lucide navigation icons. Search by phone number, name or unique student ID (in that priority order), with a dedicated phone column on desktop and phone beneath the name on small screens. Keep ID beneath the name and monetary values right-aligned. Dashboard scrolling is acceptable. Payments must preserve separate transaction records and audit history; prototype data is illustrative only.
 
 ---
 
@@ -348,7 +348,7 @@ Accelerated UI-first workflow (approved 28 December 2026): install a clean Larav
 
 ## 13. Recommended Next Task
 
-Complete Phase 3 authorization design and approve applicable schema decisions before dependent implementation.
+Design the Developer Control Centre; approve remaining applicable authorization and schema decisions before dependent features.
 
 ---
 
@@ -516,7 +516,7 @@ All nine baseline documents were committed at be30be1; reconstruction closure wa
 
 ## 20. Git and Repository Handoff
 
-Last confirmed synchronized commit: 403ec1a on main at https://github.com/trusted12001/dsms-saas. CORE-03 is synchronized; authorization decision consolidation is pending commit. Verify live repository state locally.
+Last confirmed synchronized commit: b1bc75f on main at https://github.com/trusted12001/dsms-saas. Authorization foundation synchronized; functional authentication closure pending commit. Verify live repository state locally.
 
 Before continuing, verify `git status`, `git branch --show-current`, `git log -5 --oneline`, and `git remote -v`. Review staged changes before committing. Do not discard another developer's work.
 
