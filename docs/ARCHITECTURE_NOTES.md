@@ -22,11 +22,11 @@ Rationale: independent operational ownership and branding, without centralized S
 
 ### 3. Roles and Permissions
 
-**Status: Approved direction; matrix pending.** Use Spatie Laravel Permission. Six roles: Developer, Super Admin, Business Owner, Manager, Sales and Accounts. Apply least privilege, explicit permissions, workspace and action authorization, and record-level controls. No automatic role hierarchy or unrestricted business access for privileged roles.
+**Status: Approved MVP matrix; implementation pending.** Use Spatie Laravel Permission. Six roles: Developer, Super Admin, Business Owner, Manager, Sales and Accounts. Apply least privilege, explicit permissions, workspace and action authorization, and record-level controls. Developer is the highest application authority, with access to all workspaces and modules; live customer access and interventions require legitimate authorized support and audit. Role Preview applies the selected role restrictions and is read-only on live data by default. No role may bypass financial integrity or audit safeguards.
 
 ### 4. Developer Role and Privilege Boundaries
 
-**Status: Approved direction; implementation pending.** Developer controls protected organization name, logo, selected theme and authorized technical configuration. Super Admin cannot assign Developer privileges, elevate users to Developer or change protected branding. Developer business access requires explicit approved permissions. Provisioning, recovery and detailed permissions remain pending. Application controls cannot prevent bypass by an unrestricted server, source or database administrator.
+**Status: Approved direction; implementation pending.** Developer controls protected organization name, logo, selected theme and authorized technical configuration. Super Admin cannot assign Developer privileges, elevate users to Developer or change protected branding. Developer may access all business modules under the approved support safeguards. Secure Artisan provisioning and independent credentials are approved; recovery details remain pending. Application controls cannot prevent bypass by an unrestricted server, source or database administrator.
 
 ### 5. White-Label Branding
 
@@ -66,7 +66,7 @@ Rationale: independent operational ownership and branding, without centralized S
 | Administration | `/super-admin` | Local Super Admin |
 | Business | `/app` | Business Owner, Manager, Sales, Accounts |
 
-Developer and Super Admin access to business records or workspace actions requires explicit approved permissions. No tenant routes or switching. Route examples are not finalized implementation contracts.
+Developer may access all three workspaces. Super Admin is limited to local administration and has no default Business Workspace access. No tenant routes or switching. Route examples are not finalized implementation contracts.
 
 ### 13. Middleware and Access Control Architecture
 
@@ -126,10 +126,30 @@ Centralized tenant management, shared tenant databases, tenant_id isolation, ten
 
 ## Outstanding Decisions
 
-Detailed role matrix and permission naming; authentication; middleware and policies; Developer provisioning and recovery; branch architecture; database schema; financial workflows; audit storage and retention; organization settings; theme implementation; installation and hosting; licensing; update distribution; backup and disaster recovery.
+Detailed authentication implementation; middleware and policies; Developer recovery and support controls; branch architecture; database schema; financial workflows; audit storage and retention; organization settings; theme implementation; installation and hosting; licensing; update distribution; backup and disaster recovery.
 
 Resolve dependencies before implementation. TASK_BOARD.md tracks the relevant tasks.
 
 ## Rules for Updating This File
 
 Discuss alternatives and risks, obtain approval, record the decision and its status, update affected documentation and TASK_BOARD.md, update HANDOFF.md where required, and review and commit the changes. Preserve superseded decisions in Git history. Do not treat a recommendation as an approved decision.
+
+## Approved MVP authorization matrix (28 December 2026)
+
+Developer has cross-workspace and module authority subject to the support and integrity rules above. Super Admin manages business users and assigns business roles only; Developer provisions Super Admin. No public registration. One users table, email login, Laravel session authentication, password hashing, rate limiting, inactive-account denial, secure password reset, MFA for privileged accounts before production. Middleware protects workspaces; policies protect records.
+
+| Business action | Owner | Manager | Sales | Accounts |
+| --- | --- | --- | --- | --- |
+| Dashboard, view students, payments and top-ups | Yes | Yes | Yes | Yes |
+| Register students | Yes | Yes | Yes | No |
+| Approve refunds | Yes | No | No | No |
+| Manage instructors, vehicles, lessons | Yes | Yes | No | No |
+| Expenses and financial reports | Yes | No | No | Yes |
+| Operational reports | Yes | Yes | No | No |
+| Business settings | Yes | No | No | No |
+
+Developer Mode, Role Preview and Support Mode are approved. Preview must not inherit Developer permission bypasses; live preview is read-only by default. Full transaction testing belongs in development/testing. Authorized live interventions identify the actual actor and preserve transaction and audit history. Developer accounts use independent installation credentials; no universal password. Detailed session controls, recovery, branch rules and detailed support schemas remain pending.
+
+## Approved account and permission foundation (28 December 2026)
+
+One primary role per account; no direct user permission assignments; inactive by default; deactivate rather than delete; revoke inactive sessions. Developer provisioning via secure Artisan command, Super Admin by Developer only, business accounts by Developer or Super Admin. Use module.action permission names and standard Spatie tables without teams. Audit records are append-only through the application and identify actual actor, effective role and action. Branding and support session schemas are deferred until their dependent features. Explicit Developer permission grants do not bypass integrity checks or preview restrictions. Account provisioning, session enforcement, audit persistence and support controls are not implemented by the foundation seeder.

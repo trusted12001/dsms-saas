@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-Phase 3 authorization design; approve applicable schema decisions before dependent implementation.
+Phase 3 MVP matrix approved; finalize remaining authorization and applicable schema decisions before dependent implementation.
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -332,29 +332,29 @@ Completion criteria:
 
 ### Phase 3 – Authorization Architecture
 
-Status: PLANNED
+Status: IN PROGRESS
 
 Priority: Critical
 
 #### Tasks
 
-- [ ] AUTH-01 – Define detailed responsibilities for all six roles.
-- [ ] AUTH-02 – Define workspace access boundaries.
-- [ ] AUTH-03 – Define module access by role.
-- [ ] AUTH-04 – Define action-level permissions.
-- [ ] AUTH-05 – Establish permission naming conventions.
-- [ ] AUTH-06 – Define role and permission assignment boundaries.
-- [ ] AUTH-07 – Define protected Developer privilege rules.
-- [ ] AUTH-08 – Define Super Admin privilege limitations.
-- [ ] AUTH-09 – Determine whether Super Admin requires Business Workspace access.
-- [ ] AUTH-10 – Define authorized Developer access to business records, where required.
+- [x] AUTH-01 – Define detailed responsibilities for all six roles.
+- [x] AUTH-02 – Define workspace access boundaries.
+- [x] AUTH-03 – Define module access by role.
+- [x] AUTH-04 – Define action-level permissions.
+- [x] AUTH-05 – Establish permission naming conventions.
+- [x] AUTH-06 – Define role and permission assignment boundaries.
+- [x] AUTH-07 – Define protected Developer privilege rules.
+- [x] AUTH-08 – Define Super Admin privilege limitations.
+- [x] AUTH-09 – Determine whether Super Admin requires Business Workspace access.
+- [x] AUTH-10 – Define authorized Developer access to business records, where required.
 - [ ] AUTH-11 – Define Developer account provisioning and recovery requirements.
-- [ ] AUTH-12 – Define authentication architecture.
+- [x] AUTH-12 – Define authentication architecture.
 - [ ] AUTH-13 – Finalize middleware and policy architecture.
 - [ ] AUTH-14 – Define record-level authorization requirements.
 - [ ] AUTH-15 – Define authorization-related audit requirements.
 - [ ] AUTH-16 – Define preliminary branch-level authorization requirements.
-- [ ] AUTH-17 – Review and approve the Roles and Permissions Matrix.
+- [x] AUTH-17 – Review and approve the Roles and Permissions Matrix.
 - [ ] AUTH-18 – Document the approved authorization architecture.
 
 #### Completion criteria
@@ -708,13 +708,9 @@ The following architectural and business decisions require further review.
 
 | Decision Area                         | Related Task     | Required Before                                |
 | ------------------------------------- | ---------------- | ---------------------------------------------- |
-| Detailed Roles and Permissions Matrix | AUTH-17          | Authorization implementation                   |
 | Permission naming conventions         | AUTH-05          | Permission implementation                      |
-| Super Admin Business Workspace access | AUTH-09          | Workspace implementation                       |
-| Developer access to business records  | AUTH-10          | Authorization implementation                   |
 | Developer account provisioning        | AUTH-11 / BRD-04 | Account implementation                         |
 | Developer account recovery            | AUTH-11          | Authentication implementation                  |
-| Authentication approach               | AUTH-12          | Authentication implementation                  |
 | Middleware and policy design          | AUTH-13          | Route protection implementation                |
 | Branch architecture                   | DB-03            | Database schema approval                       |
 | Financial transaction architecture    | DB-08            | Financial schema approval                      |
@@ -960,7 +956,7 @@ Standalone, configurable, white-label Laravel 12 modular monolith.
 
 Current objectives:
 
-- synchronize CORE-03 documentation closure
+- CORE-03 synchronized at 403ec1a
 - complete Phase 3 authorization design and approve applicable schema decisions before dependent features
 
 Laravel 12.78.0 is installed and verified locally; DSMS business functionality is not implemented. Frontend production asset compilation passed; Local MariaDB connectivity is verified; production MySQL compatibility remains unverified.
@@ -983,13 +979,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-Phase 3 authorization design; approve applicable schema decisions before dependent implementation.
+Phase 3 MVP matrix approved; finalize remaining authorization and applicable schema decisions before dependent implementation.
 
 Next major development phase:
 
 Accelerated core foundation and UI prototypes, followed by Phase 3 authorization design before dependent implementation.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 verified; synchronize this closure before continuing.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 

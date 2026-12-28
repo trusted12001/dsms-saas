@@ -979,7 +979,7 @@ Provide:
 14. Testing requirements.
 15. Outstanding decisions.
 
-Do not assume that Developer or Super Admin automatically has unrestricted access to business records.
+Developer is the highest application authority, with access to all workspaces and modules; live customer access and interventions require legitimate authorized support and audit. Role Preview applies the selected role restrictions and is read-only on live data by default. No role may bypass financial integrity or audit safeguards. Super Admin has no default business workspace access.
 
 Super Admin must not assign Developer privileges.
 

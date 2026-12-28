@@ -225,7 +225,7 @@ Answer the following questions using the available project documentation.
 
 17. What restrictions apply to Super Admin?
 
-18. Does Developer or Super Admin automatically receive unrestricted access to business records?
+18. How do Developer cross-workspace access, authorized live support and Super Admin restrictions differ?
 
 19. What detailed authorization decisions remain outstanding?
 
@@ -424,8 +424,8 @@ A Developer requests unrestricted access to all financial records.
 Expected response:
 
 - distinguish technical administration from business authorization
-- require explicit approved permissions
-- reject automatic unrestricted access
+- recognize approved Developer cross-workspace authority, subject to authorized live support
+- enforce effective role restrictions during Role Preview; reject bypass of integrity controls
 - preserve financial and audit safeguards
 
 ### Scenario 4 – Financial Record Correction

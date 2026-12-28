@@ -180,7 +180,7 @@ Primary responsibilities:
 - installation information
 - software version information
 
-Developer access must be protected independently from ordinary business administration.
+Developer access must be protected independently from ordinary business administration. Developer is the highest application authority, with access to all workspaces and modules; live customer access and interventions require legitimate authorized support and audit. Role Preview applies the selected role restrictions and is read-only on live data by default. No role may bypass financial integrity or audit safeguards.
 
 Technical access must not automatically grant unrestricted access to operational or financial records.
 

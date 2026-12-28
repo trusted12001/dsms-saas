@@ -254,7 +254,7 @@ Responsibilities:
 
 The Developer Workspace must remain separate from ordinary business administration.
 
-Developer access must not automatically provide unrestricted access to operational or financial records.
+Developer is the highest application authority, with access to all workspaces and modules; live customer access and interventions require legitimate authorized support and audit. Role Preview applies the selected role restrictions and is read-only on live data by default. No role may bypass financial integrity or audit safeguards. Super Admin has no default business workspace access.
 
 ### 2. Administration Workspace
 
