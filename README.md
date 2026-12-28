@@ -443,7 +443,7 @@ The roadmap describes the intended development sequence and does not indicate th
 
 **Architecture: Version 2.0**
 
-DSMS follows the approved accelerated UI-first development approach. Laravel 12.78.0 is installed and verified locally. Approved frontend dependencies are installed and the production asset build passes. The local login and master dashboard designs are approved; UI-03 reusable layout, components and themes is next. DSMS business functionality has not yet been implemented.
+DSMS follows the approved accelerated UI-first development approach. Laravel 12.78.0 is installed and verified locally. Approved frontend dependencies are installed and the production asset build passes. The local login and master dashboard designs are approved; UI-03 reusable layouts, components and four themes are accepted; applicable database and authorization decisions are next. DSMS business functionality has not yet been implemented.
 
 The standalone white-label architectural direction has been approved.
 
