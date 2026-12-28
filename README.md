@@ -443,7 +443,7 @@ The roadmap describes the intended development sequence and does not indicate th
 
 **Architecture: Version 2.0**
 
-DSMS follows the approved accelerated UI-first development approach. Laravel and application functionality have not yet been implemented.
+DSMS follows the approved accelerated UI-first development approach. Laravel 12.78.0 is installed and verified locally. DSMS business functionality has not yet been implemented.
 
 The standalone white-label architectural direction has been approved.
 

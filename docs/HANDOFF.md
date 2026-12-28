@@ -15,10 +15,10 @@ This is a living document and must be updated after significant development sess
 Date: 28 December 2026
 Architecture Version: 2.0
 Current Phase: Phase 6 – Core Application Implementation (accelerated foundation only)
-Current Task: CORE-01 – Verify Laravel project environment (ACTIVE; installation not started)
-Next Task: Custom login and master dashboard prototypes after CORE-01
+Current Task: CORE-02 – Configure approved application dependencies (ACTIVE)
+Next Task: Custom login and master dashboard prototypes after CORE-02
 
-This update records the approved independent validation and verified reconstruction corrections. Commit and synchronize the closure before beginning CORE-01.
+This update records verified CORE-01 completion. Commit and synchronize the foundation before beginning CORE-02.
 
 ---
 
@@ -305,15 +305,15 @@ ARC-19 through ARC-27: all nine replacement documents committed. AI_MEMORY.md: 9
 
 ARC-28: corrected obsolete decision log and synchronized handoff; commit and push verified from developer output. ARC-29: targeted repository searches found no active legacy instructions in the reported matches. Historical references, retired decisions and validation safeguards remain. No tracked files were listed under app, routes, database, config or tests; untracked files and unmatched terminology were not audited.
 
-ARC-30 essential checks passed. Independent readiness validation of all nine documents at be30be1 passed and developer approval was obtained. The targeted methodology and CSS decision corrections have been verified; ARC-31 and ARC-32 are complete. Closure commit and synchronization remain pending. TASK_BOARD.md is the authoritative task tracker.
+ARC-30 essential checks passed. Independent readiness validation of all nine documents at be30be1 passed and developer approval was obtained. The targeted methodology and CSS decision corrections have been verified; ARC-31 and ARC-32 are complete. Closure committed and synchronized at f085cbb. TASK_BOARD.md is the authoritative task tracker.
 
 ---
 
 ## 11. Current Implementation State
 
-The project is at the transition to implementation. Laravel is not installed; local repository contains documentation only.
+Laravel 12.78.0 is installed in the DSMS repository. CORE-01 verification passed: PHP 8.2.12, Composer platform checks, three default SQLite migrations, two baseline tests, browser access, documentation integrity and Git exclusions for .env, vendor and SQLite. MySQL connectivity and frontend asset compilation remain unverified.
 
-Application functionality has not yet been implemented. Outstanding implementation areas include:
+DSMS business functionality has not yet been implemented. Outstanding implementation areas include:
 
 - application authentication
 - Developer account provisioning
@@ -321,7 +321,7 @@ Application functionality has not yet been implemented. Outstanding implementati
 - roles and permissions implementation
 - workspace middleware
 - application workspace layouts
-- database migrations
+- DSMS-specific database migrations
 - organization settings
 - branding management
 - theme management
@@ -348,13 +348,13 @@ Accelerated UI-first workflow (approved 28 December 2026): install a clean Larav
 
 ## 13. Recommended Next Task
 
-CORE-01 – Verify and install a clean Laravel 12 foundation without overwriting documentation. Custom UI prototypes follow.
+CORE-02 – Configure approved application dependencies after the CORE-01 commit. Custom UI prototypes follow.
 
 ---
 
 ## 14. Remaining Reconstruction Sequence
 
-ARC-30, ARC-31 and ARC-32 are complete. Closure commit and synchronization remain pending. No further broad documentation review required.
+ARC-30, ARC-31 and ARC-32 are complete. Closure committed and synchronized at f085cbb. No further broad documentation review required.
 
 ---
 
@@ -512,13 +512,13 @@ Hiding interface elements must never be considered sufficient authorization.
 
 ## 19. Files Created or Updated During Reconstruction
 
-All nine baseline documents are committed at be30be1; closure edits are pending commit. The obsolete V1.3 decision log was corrected in 2d6ab46. ARC-29 search results support retaining historical references. This update closes reconstruction and aligns methodology, frontend decisions and task status across affected documents. GitHub rendering and live database connectivity remain unverified.
+All nine baseline documents were committed at be30be1; reconstruction closure was committed and synchronized at f085cbb. The obsolete V1.3 decision log was corrected in 2d6ab46. ARC-29 search results support retaining historical references. This update records CORE-01 completion and activates CORE-02. GitHub rendering and live database connectivity remain unverified.
 
 ---
 
 ## 20. Git and Repository Handoff
 
-Last reported repository state at ARC-30: main, commit c94f2ef, clean working tree, synchronized with origin/main at https://github.com/trusted12001/dsms-saas. The reviewed archive identifies baseline be30be1; closure changes are not yet committed. Verify live repository state locally.
+Last confirmed synchronized commit: f085cbb on main at https://github.com/trusted12001/dsms-saas. Laravel foundation and CORE-01 status edits are pending commit. Verify live repository state locally.
 
 Before continuing, verify `git status`, `git branch --show-current`, `git log -5 --oneline`, and `git remote -v`. Review staged changes before committing. Do not discard another developer's work.
 
@@ -526,7 +526,7 @@ Before continuing, verify `git status`, `git branch --show-current`, `git log -5
 
 ## 21. Resume From Here
 
-Read ReadMeFirst.md, then the current project documentation and Master Boot Prompt. Confirm the architecture, phase, task, dependencies and repository state. After closure commit and synchronization, begin CORE-01; follow TASK_BOARD.md. Identify conflicts explicitly. Do not implement obsolete tenancy or premature production features.
+Read ReadMeFirst.md, then the current project documentation and Master Boot Prompt. Confirm the architecture, phase, task, dependencies and repository state. After CORE-01 commit and synchronization, begin CORE-02; follow TASK_BOARD.md. Identify conflicts explicitly. Do not implement obsolete tenancy or premature production features.
 
 ---
 
