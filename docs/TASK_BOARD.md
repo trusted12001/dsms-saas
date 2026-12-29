@@ -177,7 +177,7 @@ They do not represent completed software implementation.
 
 ## 5. In Progress
 
-CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. Next: approve applicable account provisioning and role assignment decisions, then implement Super Admin provisioning and user administration (CORE-10/16/17).
+CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. CORE-18–21 synchronized at 80549ef. CORE-10/16/17 and CORE-23 accepted locally: Developer provisioning of Super Admin, scoped business account administration, protected single-role assignment, inactive defaults, mandatory first-login password change, session revocation and application-level append-only account audit events. Approved password minimums: Developer 16, Super Admin 12, business roles 8; limited local common-password denylist, no compulsory character combinations. Live name/email search and combined role/status filters retain workspace boundaries and server pagination. Migration batch 5, frontend build, 23 tests / 234 assertions (3.28s), clean diff and all browser acceptance checks passed. Composer audit clean at initial implementation; no dependency changes in corrections. Production MFA, recovery, comprehensive password screening, audit retention and database-level immutability remain pending. Next: CORE-14 – Establish the functional Super Admin workspace, then CORE-15 – Business workspace.
 
 ### 5.1 Architecture Version 2.0 Documentation Reconstruction
 
@@ -490,22 +490,22 @@ Priority: Critical
 - [x] CORE-07 – Configure Spatie Laravel Permission.
 - [x] CORE-08 – Implement role and permission seeders.
 - [ ] CORE-09 – Implement secure Developer account provisioning (local interactive command verified; production provisioning pending).
-- [ ] CORE-10 – Implement initial Super Admin provisioning.
+- [x] CORE-10 – Implement initial Super Admin provisioning.
 - [x] CORE-11 – Implement workspace access middleware (initial routes verified).
 - [ ] CORE-12 – Implement approved authorization policies.
 - [x] CORE-13 – Establish Developer Workspace layout (12 tests / 105 assertions; eight browser checks passed).
 - [ ] CORE-14 – Establish Administration Workspace layout.
 - [ ] CORE-15 – Establish Business Workspace layout.
-- [ ] CORE-16 – Implement user management.
-- [ ] CORE-17 – Implement protected role assignment.
+- [x] CORE-16 – Implement user management.
+- [x] CORE-17 – Implement protected role assignment.
 - [x] CORE-18 – Implement organization configuration.
 - [x] CORE-19 – Implement protected branding management.
 - [x] CORE-20 – Implement secure logo management.
 - [x] CORE-21 – Implement theme selection.
 - [ ] CORE-22 – Implement ordinary business settings.
-- [ ] CORE-23 – Implement foundational audit mechanisms.
+- [x] CORE-23 – Implement foundational audit mechanisms (account events; broader coverage and retention pending).
 - [ ] CORE-24 – Implement foundational dashboards and navigation.
-- [ ] CORE-25 – Test authentication and authorization (12 tests / 105 assertions and eight CORE-13 browser checks passed; comprehensive coverage pending).
+- [ ] CORE-25 – Test authentication and authorization (23 tests / 234 assertions and User Administration browser acceptance passed; comprehensive coverage pending).
 - [ ] CORE-26 – Test Developer privilege protection.
 - [x] CORE-27 – Test branding and theme functionality.
 - [ ] CORE-28 – Verify independent installation behaviour.
@@ -979,13 +979,13 @@ Reconstruction verification: ARC-31 and ARC-32 complete; closure committed and s
 
 Immediate next task:
 
-CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. Next: approve applicable account provisioning and role assignment decisions, then implement Super Admin provisioning and user administration (CORE-10/16/17).
+CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally: singleton organization settings, Developer-only profile and branding, private validated PNG/JPEG/WebP logos (2 MB, 4096 × 4096), four persistent themes, default identity fallback and cross-workspace branding. Settings are read directly from the database; no persistent branding cache. Migration batch 4, Vite build 1.28s, Blade correction, 16 tests / 152 assertions, nine browser checks and clean Composer audit passed. CORE-18–21 synchronized at 80549ef. CORE-10/16/17 and CORE-23 accepted locally: Developer provisioning of Super Admin, scoped business account administration, protected single-role assignment, inactive defaults, mandatory first-login password change, session revocation and application-level append-only account audit events. Approved password minimums: Developer 16, Super Admin 12, business roles 8; limited local common-password denylist, no compulsory character combinations. Live name/email search and combined role/status filters retain workspace boundaries and server pagination. Migration batch 5, frontend build, 23 tests / 234 assertions (3.28s), clean diff and all browser acceptance checks passed. Composer audit clean at initial implementation; no dependency changes in corrections. Production MFA, recovery, comprehensive password screening, audit retention and database-level immutability remain pending. Next: CORE-14 – Establish the functional Super Admin workspace, then CORE-15 – Business workspace.
 
 Next major development phase:
 
-Super Admin provisioning and user administration (CORE-10/16/17), followed by remaining workspace implementation.
+CORE-14 – Establish the functional Super Admin workspace, then CORE-15 – Business workspace.
 
-Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication synchronized at 98f6207. CORE-13 synchronized at 6b9a556. CORE-18–21 accepted locally; closure pending commit.
+Phase 2 is closed. CORE-01 synchronized at 521feb9. CORE-02 synchronized at 8e472f7. UI-01 synchronized at d335afe. UI-02 synchronized at 2a27c68. UI-03 synchronized at 2997258. CORE-03 synchronized at 403ec1a. Authorization foundation synchronized at b1bc75f. Functional authentication synchronized at 98f6207. CORE-13 synchronized at 6b9a556. CORE-18–21 synchronized at 80549ef. User Administration accepted locally; closure pending commit.
 
 No production feature implementation should begin until the applicable authorization, database, installation, and branding architecture decisions have been approved.
 

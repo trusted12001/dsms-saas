@@ -35,9 +35,10 @@ class LoginController
         $user->forceFill(['last_login_at' => now()])->save();
         Auth::login($user, false);
         $request->session()->regenerate();
+        $request->session()->put('access_version', (int) $user->access_version);
         RateLimiter::clear($key);
 
-        return redirect()->route(AccountAccess::destination($role));
+        return redirect()->route($user->must_change_password ? 'password.change' : AccountAccess::destination($role));
     }
 
     public function destroy(Request $request)

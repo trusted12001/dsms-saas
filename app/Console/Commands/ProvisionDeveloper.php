@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Auth\Role;
+use App\Auth\PasswordPolicy;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -27,7 +28,7 @@ class ProvisionDeveloper extends Command
         $validator = Validator::make(compact('name', 'email', 'password'), [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:254', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:16', 'max:72'],
+            'password' => ['required', ...PasswordPolicy::rules(Role::Developer)],
         ]);
         if ($validator->fails() || $password !== $confirmation || strlen($password) > 72) {
             $this->error('Invalid account details or password confirmation. No account created.');

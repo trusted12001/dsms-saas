@@ -1,4 +1,5 @@
 import './bootstrap';
+import './account-filters';
 
 import Alpine from 'alpinejs';
 

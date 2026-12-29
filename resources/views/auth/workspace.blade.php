@@ -15,6 +15,7 @@
             @endcan
         @endforeach
     </nav>
+    @if($workspace === 'Super Admin') @can('users.manage')<a class="mt-4 inline-block underline brand-text" href="{{ route('super-admin.users.index') }}">User administration</a>@endcan @endif
     <p class="mt-6 text-sm text-slate-600">Authentication checkpoint. Operational modules are not connected yet.</p>
 </main>
 </body>

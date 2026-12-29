@@ -1,6 +1,8 @@
 <?php
 
 use App\Auth\AccountAccess;
+use App\Http\Controllers\UserAdministrationController;
+use App\Http\Controllers\PasswordChangeController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DeveloperDashboardController;
@@ -15,6 +17,13 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
+    Route::view('/password/change', 'auth.password-change')->name('password.change');
+    Route::put('/password/change', [PasswordChangeController::class, 'update'])->middleware('throttle:10,1')->name('password.change.update');
+    foreach (['developer', 'super-admin'] as $scope) {
+        Route::prefix($scope)->name($scope.'.')->middleware(['can:workspace.'.$scope.'.access','can:users.manage'])->group(function () {
+            Route::resource('users', UserAdministrationController::class)->only(['index','create','store','edit','update']);
+        });
+    }
     Route::get('/home', fn () => redirect()->route(AccountAccess::destination(AccountAccess::role(auth()->user()))))->name('home');
     Route::get('/developer', DeveloperDashboardController::class)->middleware('can:workspace.developer.access')->name('developer.home');
     Route::middleware(['can:workspace.developer.access', 'can:branding.manage'])->group(function () {

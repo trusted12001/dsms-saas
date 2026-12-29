@@ -11,12 +11,16 @@ class EnsureAccountAccess
 {
     public function handle(Request $request, Closure $next)
     {
-        if (! $request->user() || ! AccountAccess::role($request->user())) {
+        if (! $request->user() || ! AccountAccess::role($request->user()) || (int) $request->session()->get('access_version', 0) !== (int) $request->user()->access_version) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             return redirect()->route('login');
+        }
+
+        if ($request->user()->must_change_password && ! $request->routeIs('password.change*')) {
+            return redirect()->route('password.change');
         }
 
         return $next($request);
