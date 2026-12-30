@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Auth\AccountAccess;
+use App\Auth\EffectiveRole;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,12 @@ class EnsureAccountAccess
 
             return redirect()->route('login');
         }
+
+        if ($request->session()->has(EffectiveRole::SESSION_KEY) && ! EffectiveRole::selected($request->user())) {
+            $request->session()->forget(EffectiveRole::SESSION_KEY);
+            abort(403);
+        }
+        if (EffectiveRole::selected($request->user()) && $request->routeIs('password.change*')) abort(403);
 
         if ($request->user()->must_change_password && ! $request->routeIs('password.change*')) {
             return redirect()->route('password.change');

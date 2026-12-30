@@ -28,7 +28,7 @@ class AuthorizationFoundationTest extends TestCase
     {
         $this->seed(AuthorizationSeeder::class);
         $this->seed(AuthorizationSeeder::class);
-        $this->assertDatabaseCount('roles', 6);
+        $this->assertDatabaseCount('roles', 5);
         $this->assertDatabaseCount('permissions', count(PermissionCatalogue::all()));
         $this->assertDatabaseCount('users', 0);
         $this->assertDatabaseCount('model_has_permissions', 0);
@@ -42,8 +42,7 @@ class AuthorizationFoundationTest extends TestCase
         $this->seed(AuthorizationSeeder::class);
         $expected = [
             'developer' => [true, true, true, true, true, true],
-            'super-admin' => [false, false, false, false, true, false],
-            'business-owner' => [true, true, true, true, false, false],
+            'business-owner' => [true, true, true, true, true, false],
             'manager' => [true, true, false, false, false, false],
             'sales' => [true, true, false, false, false, false],
             'accounts' => [true, false, false, true, false, false],
@@ -56,5 +55,21 @@ class AuthorizationFoundationTest extends TestCase
                 $this->assertSame($checks[$index], $user->hasPermissionTo($permission), "$role: $permission");
             }
         }
+    }
+    public function test_legacy_super_admin_is_retired_without_elevation(): void
+    {
+        $this->seed(AuthorizationSeeder::class);
+        $legacy = StoredRole::create(['name'=>'super-admin','guard_name'=>'web']);
+        $user = User::factory()->create(['is_active'=>true]);
+        $user->assignRole($legacy);
+        // Simulate a pre-upgrade installation; the archive table is already present in fresh test databases.
+        \Illuminate\Support\Facades\Schema::drop('retired_super_admin_accounts');
+        $migration = require database_path('migrations/2026_12_30_210000_retire_super_admin_role.php');
+        $migration->up();
+        $this->assertFalse($user->fresh()->is_active);
+        $this->assertCount(0,$user->fresh()->roles);
+        $this->assertSame(1,$user->fresh()->access_version);
+        $this->assertDatabaseHas('retired_super_admin_accounts',['user_id'=>$user->id,'was_active'=>true]);
+        $this->assertDatabaseMissing('roles',['name'=>'super-admin']);
     }
 }

@@ -36,7 +36,7 @@ class OrganizationTest extends TestCase
     public function test_settings_are_developer_only(): void
     {
         $this->get('/developer/organization')->assertRedirect('/login');
-        foreach (['super-admin','business-owner','manager','sales','accounts'] as $role) {
+        foreach (['business-owner','manager','sales','accounts'] as $role) {
             $this->actingAs($this->account($role))->get('/developer/organization')->assertForbidden();
             $this->put('/developer/organization', $this->profile())->assertForbidden();
         }
@@ -47,7 +47,7 @@ class OrganizationTest extends TestCase
         $this->actingAs($this->account('developer'))->get('/developer/organization')->assertOk();
         $this->put('/developer/organization', $this->profile())->assertRedirect('/developer/organization');
         $this->assertDatabaseHas('organization_settings', $this->profile()+['id'=>1]);
-        foreach (['/developer','/super-admin','/app'] as $url) {
+        foreach (['/developer','/app/administration','/app'] as $url) {
             $this->get($url)->assertOk()->assertSee('Example School')->assertSee('data-theme="neon-aurora"', false);
         }
         $this->post('/logout');

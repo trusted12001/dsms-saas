@@ -25,13 +25,13 @@ class DeveloperDashboardTest extends TestCase
         $user->assignRole('developer');
         $this->actingAs($user)->get('/developer')->assertOk()
             ->assertSee('Developer Control Centre')->assertSee('Cyber Mint')
-            ->assertSee('Connected')->assertSee(PHP_VERSION)->assertSee('Planned feature');
+            ->assertSee('Connected')->assertSee(PHP_VERSION)->assertSee('Role testing')->assertSee('Start role testing');
     }
 
     public function test_dashboard_is_restricted_to_developer(): void
     {
         $this->get('/developer')->assertRedirect('/login');
-        foreach (['super-admin', 'business-owner', 'manager', 'sales', 'accounts'] as $role) {
+        foreach (['business-owner', 'manager', 'sales', 'accounts'] as $role) {
             $user = User::factory()->create(['is_active' => true]);
             $user->assignRole($role);
             $this->actingAs($user)->get('/developer')->assertForbidden();

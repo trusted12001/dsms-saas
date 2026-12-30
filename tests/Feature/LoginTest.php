@@ -31,7 +31,7 @@ class LoginTest extends TestCase
         $this->post('/login', ['email' => $user->email, 'password' => 'test-password'])->assertRedirect('/developer');
         $this->assertAuthenticatedAs($user);
         $this->assertNotNull($user->fresh()->last_login_at);
-        foreach (['/developer', '/super-admin', '/app'] as $path) {
+        foreach (['/developer', '/app/administration', '/app'] as $path) {
             $this->get($path)->assertOk();
         }
         $this->post('/logout')->assertRedirect('/login');
@@ -50,7 +50,7 @@ class LoginTest extends TestCase
         $user = $this->account('sales');
         $this->actingAs($user)->get('/app')->assertOk();
         $this->get('/developer')->assertForbidden();
-        $this->get('/super-admin')->assertForbidden();
+        $this->get('/app/administration')->assertForbidden();
         $user->forceFill(['is_active' => false])->save();
         $this->get('/app')->assertRedirect('/login');
         $this->assertGuest();

@@ -35,6 +35,7 @@ class LoginController
         $user->forceFill(['last_login_at' => now()])->save();
         Auth::login($user, false);
         $request->session()->regenerate();
+        $request->session()->forget(\App\Auth\EffectiveRole::SESSION_KEY);
         $request->session()->put('access_version', (int) $user->access_version);
         RateLimiter::clear($key);
 

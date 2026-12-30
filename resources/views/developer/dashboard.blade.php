@@ -22,14 +22,22 @@
     @endforeach
 </section>
 <section id="workspace-access" class="scroll-mt-20"><h2 class="mb-2 font-bold">Workspace access</h2><div class="grid gap-2 sm:grid-cols-3">
-    @foreach([['Super Admin','Manage local users','shield-check','super-admin'],['Business','School operations','briefcase-business','business']] as [$label,$description,$name,$key])
+    @foreach([['Business','School operations','briefcase-business','business']] as [$label,$description,$name,$key])
         @can('workspace.'.$key.'.access')<a href="{{ route($key.'.home') }}" class="panel block hover:shadow-sm"><span class="brand-text" aria-hidden="true">{!! $icon($name) !!}</span><h3 class="mt-2 font-bold">{{ $label }}</h3><p class="text-xs text-slate-500">{{ $description }}</p><p class="mt-2 text-xs font-semibold brand-text">Open workspace →</p></a>@endcan
     @endforeach
-    <article class="panel"><span class="brand-text" aria-hidden="true">{!! $icon('eye') !!}</span><h3 class="mt-2 font-bold">Role Preview</h3><p class="text-xs text-slate-500">Test role experience</p><p class="mt-2 text-xs text-slate-600">Planned feature</p></article>
+    <article class="panel"><h3 class="font-bold">Role testing</h3>
+        @if(\App\Auth\EffectiveRole::enabled())
+        <form method="POST" action="{{ route('developer.testing.start') }}" class="mt-2 space-y-2">@csrf
+            <label for="testing-role" class="block text-xs">Effective business role</label>
+            <select id="testing-role" name="role" class="w-full rounded border border-slate-300 p-2">@foreach(['business-owner'=>'Business Owner','manager'=>'Manager','sales'=>'Sales','accounts'=>'Accounts'] as $value=>$label)<option value="{{ $value }}">{{ $label }}</option>@endforeach</select>
+            <button class="rounded brand-fill px-3 py-2 text-white">Start role testing</button>
+        </form>
+        @else<p class="text-xs text-slate-500">Disabled outside local testing.</p>@endif
+    </article>
 </div></section>
 <section class="grid gap-3 lg:grid-cols-[1.5fr_1fr]">
     <article id="system-information" class="panel scroll-mt-20"><h2 class="font-bold">System information</h2><dl class="mt-2 divide-y divide-slate-100">@foreach(['Laravel framework'=>$framework,'PHP runtime'=>$phpVersion,'Permission engine'=>$permissionVersion,'Application environment'=>$environment] as $label=>$value)<div class="flex flex-wrap justify-between gap-2 py-2"><dt class="text-slate-600">{{ $label }}</dt><dd class="font-medium">{{ $value }}</dd></div>@endforeach</dl></article>
-    <article class="panel"><h2 class="font-bold">Quick actions</h2><div class="mt-2 space-y-2"><a href="{{ route('developer.organization') }}" class="block rounded brand-soft px-3 py-2 brand-text">Configure organization →</a><a href="{{ route('developer.organization', ['tab'=>'branding']) }}" class="block rounded brand-soft px-3 py-2 brand-text">Manage branding →</a><a href="{{ route('developer.users.create', ['role'=>'super-admin']) }}" class="block rounded brand-soft px-3 py-2 brand-text">Provision Super Admin →</a><a href="#system-information" class="block rounded brand-soft px-3 py-2 brand-text">View system diagnostics →</a></div></article>
+    <article class="panel"><h2 class="font-bold">Quick actions</h2><div class="mt-2 space-y-2"><a href="{{ route('developer.organization') }}" class="block rounded brand-soft px-3 py-2 brand-text">Configure organization →</a><a href="{{ route('developer.organization', ['tab'=>'branding']) }}" class="block rounded brand-soft px-3 py-2 brand-text">Manage branding →</a><a href="{{ route('developer.users.create', ['role'=>'business-owner']) }}" class="block rounded brand-soft px-3 py-2 brand-text">Provision Business Owner →</a><a href="#system-information" class="block rounded brand-soft px-3 py-2 brand-text">View system diagnostics →</a></div></article>
 </section>
 <footer class="text-center text-xs text-slate-500">DSMS · Developer workspace · {{ ucfirst($environment) }} environment</footer>
 @endsection

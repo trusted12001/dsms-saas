@@ -20,7 +20,6 @@ final class AccountAccess
     {
         return match ($role) {
             Role::Developer => 'developer.home',
-            Role::SuperAdmin => 'super-admin.home',
             default => 'business.home',
         };
     }

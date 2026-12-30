@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
 
-class SuperAdminController
+class BusinessAdministrationController
 {
     private const ROLES = ['business-owner', 'manager', 'sales', 'accounts'];
     private const ACTIONS = ['account.created', 'account.updated', 'account.password_changed'];
@@ -44,14 +44,14 @@ class SuperAdminController
             $distribution[$role] = (clone $accounts)->whereHas('roles', fn ($q) => $q->where('name', $role))->count();
         }
         $recent = $this->events()->orderByDesc('e.id')->limit(5)->get();
-        return view('super-admin.dashboard', compact('total', 'active', 'distribution', 'recent'));
+        return view('business-admin.dashboard', compact('total', 'active', 'distribution', 'recent'));
     }
 
     public function roles()
     {
         $roles = Role::query()->where('guard_name', 'web')->whereIn('name', self::ROLES)->with('permissions')->get()->keyBy('name');
         $permissions = collect(self::ROLES)->flatMap(fn ($role) => PermissionCatalogue::forRole(AccountRole::from($role)))->unique()->sort()->values();
-        return view('super-admin.roles', ['roles' => $roles, 'permissions' => $permissions, 'businessRoles' => self::ROLES]);
+        return view('business-admin.roles', ['roles' => $roles, 'permissions' => $permissions, 'businessRoles' => self::ROLES]);
     }
 
     public function audit(Request $request)
@@ -61,6 +61,6 @@ class SuperAdminController
         if ($q = trim($filters['q'] ?? '')) $events->whereRaw('LOWER(subject.name) LIKE ?', ['%'.mb_strtolower($q).'%']);
         if ($action = $filters['action'] ?? null) $events->where('e.action', $action);
         $events = $events->orderByDesc('e.id')->paginate(20)->withQueryString();
-        return view('super-admin.audit', ['events' => $events, 'actions' => self::ACTIONS]);
+        return view('business-admin.audit', ['events' => $events, 'actions' => self::ACTIONS]);
     }
 }

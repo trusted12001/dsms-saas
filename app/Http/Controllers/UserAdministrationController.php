@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Auth\AccountAccess;
+use App\Auth\EffectiveRole;
 use App\Auth\Role;
 use App\Auth\PasswordPolicy;
 use App\Models\User;
@@ -17,20 +17,22 @@ class UserAdministrationController
 {
     private function roles(Role $actor): array
     {
-        return array_values(array_filter(Role::cases(), fn ($role) => $role !== Role::Developer && ($actor === Role::Developer || $role !== Role::SuperAdmin)));
+        return array_values(array_filter(Role::cases(), fn ($role) => $role !== Role::Developer && ($actor === Role::Developer || $role !== Role::BusinessOwner)));
     }
 
     private function actor(Request $request): Role
     {
-        $role = AccountAccess::role($request->user());
-        abort_unless(in_array($role, [Role::Developer, Role::SuperAdmin], true), 403);
-        abort_unless($role !== Role::SuperAdmin || $request->user()->can('roles.business.assign'), 403);
+        $role = EffectiveRole::role($request->user());
+        abort_unless(in_array($role, [Role::Developer, Role::BusinessOwner], true), 403);
+        abort_unless($role !== Role::BusinessOwner || $request->user()->can('roles.business.assign'), 403);
         return $role;
     }
 
     private function manageable(User $user, Role $actor): bool
     {
         $roles = $user->roles;
+        if ($actor === Role::Developer && $roles->isEmpty() && ! $user->is_active && ! $user->permissions()->exists()
+            && DB::table('retired_super_admin_accounts')->where('user_id',$user->id)->exists()) return true;
         return $roles->count() === 1 && $roles->first()->guard_name === 'web' && in_array(Role::tryFrom($roles->first()->name), $this->roles($actor), true) && ! $user->permissions()->exists();
     }
 
@@ -39,10 +41,10 @@ class UserAdministrationController
         $actor = $this->actor($request);
         $roles = $this->roles($actor);
         $base = User::query()->with('roles');
-        if ($actor === Role::SuperAdmin) {
+        if ($actor === Role::BusinessOwner) {
             $base->whereHas('roles', fn ($q) => $q->whereIn('name', array_column($roles, 'value')))->whereDoesntHave('roles', fn ($q) => $q->whereNotIn('name', array_column($roles, 'value')));
         }
-        $counts = ['Total accounts'=>(clone $base)->count(), 'Active accounts'=>(clone $base)->where('is_active', true)->count(), 'Inactive accounts'=>(clone $base)->where('is_active', false)->count(), 'Super Admins'=>(clone $base)->whereHas('roles', fn ($q) => $q->where('name', 'super-admin'))->count()];
+        $counts = ['Total accounts'=>(clone $base)->count(), 'Active accounts'=>(clone $base)->where('is_active', true)->count(), 'Inactive accounts'=>(clone $base)->where('is_active', false)->count(), 'Business Owners'=>(clone $base)->whereHas('roles', fn ($q) => $q->where('name', 'business-owner'))->count()];
         $filters = $request->validate(['q'=>['nullable','string','max:100'], 'role'=>['nullable',Rule::in(array_column(Role::cases(),'value'))], 'status'=>['nullable',Rule::in(['active','inactive'])]]);
         if (($q = trim($filters['q'] ?? '')) !== '') {
             $pattern = '%'.mb_strtolower($q).'%';
@@ -94,17 +96,18 @@ class UserAdministrationController
             // Lock actor and target in stable order; recheck privileges inside the transaction.
             $locked = User::whereIn('id',array_filter([$request->user()->id,$target?->id]))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
             $operator = $locked[$request->user()->id];
-            $actor = AccountAccess::role($operator);
-            abort_unless(in_array($actor,[Role::Developer,Role::SuperAdmin],true) && in_array(Role::from($data['role']),$this->roles($actor),true) && ! $operator->must_change_password,403);
+            $actor = EffectiveRole::role($operator);
+            abort_unless(in_array($actor,[Role::Developer,Role::BusinessOwner],true) && in_array(Role::from($data['role']),$this->roles($actor),true) && ! $operator->must_change_password && (int)$operator->access_version === (int)$request->session()->get('access_version',0),403);
             $user = $target ? $locked[$target->id] : new User;
             if ($target) abort_unless($this->manageable($user,$actor) && $user->id !== $operator->id,403);
-            $before = $target ? ['name'=>$user->name,'email'=>$user->email,'role'=>$user->roles->first()->name,'active'=>$user->is_active] : null;
+            $before = $target ? ['name'=>$user->name,'email'=>$user->email,'role'=>$user->roles->first()?->name,'active'=>$user->is_active] : null;
             $after = ['name'=>$data['name'],'email'=>$data['email'],'role'=>$data['role'],'active'=>(bool)$data['is_active']];
             $reset = !empty($data['password']);
-            if ($target && PasswordPolicy::minimum(Role::from($after['role'])) > PasswordPolicy::minimum(Role::from($before['role'])) && ! $reset) {
+            if ($target && $before['role'] === null && ! $reset) throw ValidationException::withMessages(['password'=>'A new temporary password is required for a retired account.']);
+            if ($target && $before['role'] !== null && PasswordPolicy::minimum(Role::from($after['role'])) > PasswordPolicy::minimum(Role::from($before['role'])) && ! $reset) {
                 throw ValidationException::withMessages(['password'=>'A new temporary password is required when assigning a role with a higher password minimum.']);
             }
-            if ($after['role'] === Role::SuperAdmin->value) abort_unless($operator->can('users.super-admin.provision'),403);
+            if ($after['role'] === Role::BusinessOwner->value) abort_unless($operator->can('users.owner.provision'),403);
             else abort_unless($operator->can('roles.business.assign'),403);
             $revoke = $target && ($reset || $before['email'] !== $after['email'] || $before['role'] !== $after['role'] || $before['active'] !== $after['active']);
             $user->fill(['name'=>$after['name'],'email'=>$after['email']]);
@@ -116,6 +119,6 @@ class UserAdministrationController
             if ($revoke && config('session.driver') === 'database') DB::connection(config('session.connection'))->table(config('session.table'))->where('user_id',$user->id)->delete();
             Audit::account($operator,$actor,$target?'account.updated':'account.created',$user,['before'=>$before,'after'=>$after,'password_reset'=>$reset,'sessions_revoked'=>(bool)$revoke]);
         });
-        return redirect()->route($request->routeIs('developer.*')?'developer.users.index':'super-admin.users.index')->with('status','Account saved.');
+        return redirect()->route($request->routeIs('developer.*')?'developer.users.index':'business.users.index')->with('status','Account saved.');
     }
 }

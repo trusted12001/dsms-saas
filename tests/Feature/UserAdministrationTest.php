@@ -14,24 +14,24 @@ class UserAdministrationTest extends TestCase
     protected function setUp(): void { parent::setUp(); $this->seed(AuthorizationSeeder::class); $this->withoutVite(); }
     private function account(string $role): User { $u=User::factory()->create(['is_active'=>true]); $u->assignRole($role); return $u; }
     private function payload(array $extra=[]): array { return array_replace(['name'=>'New Account','email'=>'new@example.com','role'=>'sales','is_active'=>0,'password'=>'Temporary-password-123','password_confirmation'=>'Temporary-password-123'],$extra); }
-    public function test_developer_can_provision_inactive_super_admin_and_audit(): void
+    public function test_developer_can_provision_inactive_business_owner_and_audit(): void
     {
         $dev=$this->account('developer'); $this->actingAs($dev)->get('/developer/users')->assertOk();
         $this->get('/developer/users/create')->assertOk();
-        $this->post('/developer/users',$this->payload(['role'=>'super-admin']))->assertRedirect('/developer/users');
-        $u=User::where('email','new@example.com')->firstOrFail(); $this->assertTrue($u->hasRole('super-admin')); $this->assertFalse($u->is_active); $this->assertTrue($u->must_change_password);
+        $this->post('/developer/users',$this->payload(['role'=>'business-owner']))->assertRedirect('/developer/users');
+        $u=User::where('email','new@example.com')->firstOrFail(); $this->assertTrue($u->hasRole('business-owner')); $this->assertFalse($u->is_active); $this->assertTrue($u->must_change_password);
         $this->assertDatabaseHas('audit_events',['actor_id'=>$dev->id,'subject_id'=>$u->id,'action'=>'account.created']);
         $this->assertStringNotContainsString('Temporary-password-123',DB::table('audit_events')->value('details'));
     }
-    public function test_super_admin_cannot_manage_privileged_accounts_or_escalate(): void
+    public function test_business_owner_cannot_manage_privileged_accounts_or_escalate(): void
     {
-        $dev=$this->account('developer'); $admin=$this->account('super-admin'); $sales=$this->account('sales');
-        $this->actingAs($admin)->get('/super-admin/users')->assertOk()->assertDontSee($dev->email);
-        $this->post('/super-admin/users',$this->payload(['role'=>'super-admin']))->assertSessionHasErrors('role');
-        $this->put('/super-admin/users/'.$dev->id,$this->payload())->assertForbidden();
-        $this->put('/super-admin/users/'.$admin->id,$this->payload())->assertForbidden();
-        $this->put('/super-admin/users/'.$sales->id,$this->payload(['role'=>'developer']))->assertSessionHasErrors('role');
-        $this->actingAs($sales)->get('/super-admin/users')->assertForbidden();
+        $dev=$this->account('developer'); $admin=$this->account('business-owner'); $sales=$this->account('sales');
+        $this->actingAs($admin)->get('/app/users')->assertOk()->assertDontSee($dev->email);
+        $this->post('/app/users',$this->payload(['role'=>'business-owner']))->assertSessionHasErrors('role');
+        $this->put('/app/users/'.$dev->id,$this->payload())->assertForbidden();
+        $this->put('/app/users/'.$admin->id,$this->payload())->assertForbidden();
+        $this->put('/app/users/'.$sales->id,$this->payload(['role'=>'developer']))->assertSessionHasErrors('role');
+        $this->actingAs($sales)->get('/app/users')->assertForbidden();
     }
     public function test_first_login_requires_password_change(): void
     {
@@ -54,12 +54,12 @@ class UserAdministrationTest extends TestCase
         $dev=$this->account('developer'); $this->actingAs($dev);
         $this->post('/developer/users',$this->payload(['password'=>'seven77','password_confirmation'=>'seven77']))->assertSessionHasErrors('password');
         $this->post('/developer/users',$this->payload(['password'=>'password','password_confirmation'=>'password']))->assertSessionHasErrors('password');
-        $this->post('/developer/users',$this->payload(['role'=>'super-admin','password'=>'RiverOak','password_confirmation'=>'RiverOak']))->assertSessionHasErrors('password');
+        $this->post('/developer/users',$this->payload(['role'=>'business-owner','password'=>'RiverOak','password_confirmation'=>'RiverOak']))->assertSessionHasErrors('password');
         $this->post('/developer/users',$this->payload(['password'=>'RiverOak','password_confirmation'=>'RiverOak']))->assertRedirect('/developer/users');
         $u=User::where('email','new@example.com')->firstOrFail();
-        $this->put('/developer/users/'.$u->id,$this->payload(['role'=>'super-admin','password'=>null,'password_confirmation'=>null]))->assertSessionHasErrors('password');
-        $this->put('/developer/users/'.$u->id,$this->payload(['role'=>'super-admin','password'=>'RiverOakHill','password_confirmation'=>'RiverOakHill']))->assertRedirect('/developer/users');
-        $this->assertTrue($u->fresh()->hasRole('super-admin'));
+        $this->put('/developer/users/'.$u->id,$this->payload(['role'=>'business-owner','password'=>null,'password_confirmation'=>null]))->assertSessionHasErrors('password');
+        $this->put('/developer/users/'.$u->id,$this->payload(['role'=>'business-owner','password'=>'RiverOakHill','password_confirmation'=>'RiverOakHill']))->assertRedirect('/developer/users');
+        $this->assertTrue($u->fresh()->hasRole('business-owner'));
     }
     public function test_business_password_change_accepts_eight_characters_and_revokes_old_version(): void
     {
@@ -73,7 +73,7 @@ class UserAdministrationTest extends TestCase
     public function test_account_filters_combine_and_preserve_workspace_boundaries(): void
     {
         $dev=$this->account('developer');
-        $admin=$this->account('super-admin');
+        $admin=$this->account('business-owner');
         $sales=$this->account('sales'); $sales->update(['name'=>'Test Sales','email'=>'sales-filter@example.com']);
         $manager=$this->account('manager'); $manager->forceFill(['name'=>'Test Manager','email'=>'manager-filter@example.com','is_active'=>false])->save();
         $this->assertFalse($manager->fresh()->is_active);
@@ -83,7 +83,7 @@ class UserAdministrationTest extends TestCase
         $this->get('/developer/users?status=inactive')->assertOk()->assertSee($manager->email)->assertDontSee($sales->email);
         $this->get('/developer/users?q=Test&role=manager&status=inactive')->assertOk()->assertSee($manager->email)->assertDontSee($sales->email);
         $this->get('/developer/users?q=Test&role=sales&status=inactive')->assertOk()->assertSee('No matching accounts.');
-        $this->actingAs($admin)->get('/super-admin/users?role=developer')->assertOk()->assertSee('No matching accounts.')->assertDontSee($dev->email);
-        $this->get('/super-admin/users?q=Test')->assertOk()->assertSee($sales->email)->assertSee($manager->email)->assertDontSee($dev->email);
+        $this->actingAs($admin)->get('/app/users?role=developer')->assertOk()->assertSee('No matching accounts.')->assertDontSee($dev->email);
+        $this->get('/app/users?q=Test')->assertOk()->assertSee($sales->email)->assertSee($manager->email)->assertDontSee($dev->email);
     }
 }

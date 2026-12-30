@@ -4,13 +4,13 @@
 @if(request()->routeIs('developer.*'))
 @include('developer.sidebar')
 @else
-@include('super-admin.sidebar')
+@include('business.sidebar')
 @endif
 @endsection
 @section('workspace-header')
 @if(request()->routeIs('developer.*'))
 @include('developer.header')
 @else
-@include('super-admin.header')
+@include('business.header')
 @endif
 @endsection

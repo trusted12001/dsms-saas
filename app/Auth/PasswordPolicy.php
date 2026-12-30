@@ -10,7 +10,7 @@ final class PasswordPolicy
     {
         return match ($role) {
             Role::Developer => 16,
-            Role::SuperAdmin => 12,
+            Role::BusinessOwner => 12,
             default => 8,
         };
     }
