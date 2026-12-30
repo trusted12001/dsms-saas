@@ -17,7 +17,7 @@ if (form && results && feedback) {
             if (value.trim()) url.searchParams.set(key, value.trim());
         }
         results.setAttribute('aria-busy', 'true');
-        feedback.textContent = 'Filtering accounts…';
+        feedback.textContent = 'Filtering results…';
         timer = setTimeout(async () => {
             pending = new AbortController();
             try {
@@ -25,7 +25,7 @@ if (form && results && feedback) {
                 if (!response.ok || response.redirected) throw new Error('Filter request failed');
                 const page = new DOMParser().parseFromString(await response.text(), 'text/html');
                 const next = page.querySelector('[data-account-results]');
-                if (!next) throw new Error('Missing account results');
+                if (!next) throw new Error('Missing filter results');
                 if (current !== revision) return;
                 results.replaceChildren(...next.childNodes);
                 history.replaceState(history.state, '', url);

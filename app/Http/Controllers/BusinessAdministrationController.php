@@ -13,7 +13,7 @@ use Spatie\Permission\Models\Role;
 class BusinessAdministrationController
 {
     private const ROLES = ['business-owner', 'manager', 'sales', 'accounts'];
-    private const ACTIONS = ['account.created', 'account.updated', 'account.password_changed'];
+    private const ACTIONS = ['account.created', 'account.updated', 'account.password_changed', 'branch.created', 'branch.updated'];
 
     private function accounts()
     {
@@ -23,7 +23,7 @@ class BusinessAdministrationController
 
     private function events()
     {
-        // Fail closed: only known account events, local actors and currently business-only subjects.
+        // Fail closed: only known business events, local actors and currently business-only subjects.
         // Never return raw audit details or privileged actor identities.
         return DB::table('audit_events as e')->join('users as subject', 'subject.id', '=', 'e.subject_id')
             ->whereIn('e.actor_role', ['super-admin', ...self::ROLES])

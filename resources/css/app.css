@@ -9,3 +9,17 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Shared compact form controls; use for all new business forms. */
+@layer components {
+    .dsms-control {
+        @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900;
+    }
+    .dsms-control:focus-visible {
+        outline: 2px solid var(--brand-focus, #4f46e5);
+        outline-offset: 2px;
+    }
+    .dsms-control:disabled {
+        @apply bg-slate-100 text-slate-500;
+    }
+}

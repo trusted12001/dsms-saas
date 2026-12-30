@@ -17,6 +17,7 @@ class RoleSwitchController
         abort_unless(EffectiveRole::enabled() && AccountAccess::role($user) === Role::Developer && ! EffectiveRole::selected($user), 403);
         $data = $request->validate(['role' => ['required', Rule::in(['business-owner', 'manager', 'sales', 'accounts'])]]);
         Audit::account($user, Role::Developer, 'testing.started', $user, ['target_role' => $data['role']]);
+        $request->session()->forget(\App\Support\Branches::KEY);
         $request->session()->regenerate(true);
         $request->session()->put(EffectiveRole::SESSION_KEY, $data['role']);
         return redirect()->route('business.home');
@@ -28,6 +29,7 @@ class RoleSwitchController
         abort_unless(AccountAccess::role($user) === Role::Developer && EffectiveRole::selected($user), 403);
         Audit::account($user, Role::Developer, 'testing.ended', $user, []);
         $request->session()->forget(EffectiveRole::SESSION_KEY);
+        $request->session()->forget(\App\Support\Branches::KEY);
         $request->session()->regenerate(true);
         return redirect()->route('developer.home');
     }
