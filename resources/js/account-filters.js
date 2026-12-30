@@ -41,7 +41,8 @@ if (form && results && feedback) {
     }
 
     form.elements.q.addEventListener('input', () => refresh(250));
-    form.elements.role.addEventListener('change', () => refresh());
-    form.elements.status.addEventListener('change', () => refresh());
+    form.elements.role?.addEventListener('change', () => refresh());
+    form.elements.status?.addEventListener('change', () => refresh());
+    form.elements.action?.addEventListener('change', () => refresh());
     // Keep Filter and Clear as ordinary navigation fallbacks.
 }

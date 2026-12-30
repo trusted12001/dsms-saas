@@ -1,6 +1,7 @@
 <?php
 
 use App\Auth\AccountAccess;
+use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\UserAdministrationController;
 use App\Http\Controllers\PasswordChangeController;
 use App\Http\Controllers\OrganizationController;
@@ -30,9 +31,12 @@ Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
         Route::get('/developer/organization', [OrganizationController::class, 'edit'])->name('developer.organization');
         Route::put('/developer/organization', [OrganizationController::class, 'update'])->name('developer.organization.update');
     });
-    foreach ([ 'super-admin' => ['super-admin', 'Super Admin'], 'business' => ['app', 'Business']] as $key => [$path, $label]) {
-        Route::view('/'.$path, 'auth.workspace', ['workspace' => $label])->middleware('can:workspace.'.$key.'.access')->name($key.'.home');
-    }
+    Route::prefix('super-admin')->name('super-admin.')->middleware('can:workspace.super-admin.access')->group(function () {
+        Route::get('/', [SuperAdminController::class, 'index'])->middleware('can:users.manage')->name('home');
+        Route::get('/roles', [SuperAdminController::class, 'roles'])->middleware('can:roles.business.assign')->name('roles');
+        Route::get('/audit', [SuperAdminController::class, 'audit'])->middleware('can:audit.local.view')->name('audit');
+    });
+    Route::view('/app', 'auth.workspace', ['workspace' => 'Business'])->middleware('can:workspace.business.access')->name('business.home');
 });
 
 if (app()->environment('local')) {
