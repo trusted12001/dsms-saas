@@ -13,7 +13,7 @@ use Spatie\Permission\Models\Role;
 class BusinessAdministrationController
 {
     private const ROLES = ['business-owner', 'manager', 'sales', 'accounts'];
-    private const ACTIONS = ['account.created', 'account.updated', 'account.password_changed', 'branch.created', 'branch.updated'];
+    private const ACTIONS = ['account.created', 'account.updated', 'account.password_changed', 'branch.created', 'branch.updated', 'package.created', 'package.updated'];
 
     private function accounts()
     {

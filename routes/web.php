@@ -2,6 +2,7 @@
 
 use App\Auth\AccountAccess;
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\TrainingPackageController;
 use App\Auth\EffectiveRole;
 use App\Http\Controllers\RoleSwitchController;
 use App\Http\Controllers\BusinessAdministrationController;
@@ -37,6 +38,7 @@ Route::middleware(['auth', EnsureAccountAccess::class])->group(function () {
         Route::put('/developer/organization', [OrganizationController::class, 'update'])->name('developer.organization.update');
     });
     Route::prefix('app')->name('business.')->middleware('can:workspace.business.access')->group(function () {
+        Route::resource('packages', TrainingPackageController::class)->only(['index','create','store','edit','update'])->middleware('can:packages.view');
         Route::resource('branches', BranchController::class)->only(['index','create','store','edit','update'])->middleware('can:settings.business.manage');
         Route::post('/working-branch', [BranchController::class, 'select'])->name('branch.select');
         Route::get('/administration', [BusinessAdministrationController::class, 'index'])->middleware('can:users.manage')->name('administration');

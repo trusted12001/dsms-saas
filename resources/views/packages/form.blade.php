@@ -1,0 +1,24 @@
+@extends('business-admin.layout')
+@section('workspace-content')
+<h1 class="text-xl font-bold">{{ $package?'Edit package':'Add package' }}</h1>
+<form method="POST" action="{{ $package?route('business.packages.update',$package->id):route('business.packages.store') }}" class="panel space-y-4" x-data="{ type: @js(old('type',$package->type??'standard')), log: @js((string)old('requires_training_log',$package->requires_training_log??1)) }">@csrf @if($package)@method('PUT')@endif
+@if($errors->any())<div role="alert" class="text-red-700">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
+<h2 class="font-semibold brand-text">Package information</h2>
+<div class="grid gap-3 md:grid-cols-2">
+@foreach(['name'=>'Package name','code'=>'Package code'] as $key=>$label)<label class="block font-medium">{{ $label }}<input required name="{{ $key }}" value="{{ old($key,$package->$key??'') }}" class="dsms-control mt-1 w-full"></label>@endforeach
+<label class="block font-medium">Package type<select name="type" x-model="type" @change="if(type==='service') log='0'" class="dsms-control mt-1 w-full">@foreach(['standard'=>'Standard training','private'=>'Private / One-on-one','service'=>'Non-training service'] as $v=>$label)<option value="{{ $v }}" @selected(old('type',$package->type??'standard')===$v)>{{ $label }}</option>@endforeach</select></label>
+<label class="block font-medium">Status<select name="is_active" class="dsms-control mt-1 w-full"><option value="1" @selected(old('is_active',$package->is_active??1)==1)>Active</option><option value="0" @selected(old('is_active',$package->is_active??1)==0)>Inactive</option></select></label>
+</div><h2 class="font-semibold brand-text border-t border-slate-200 pt-3">Training configuration</h2>
+<div class="grid gap-3 md:grid-cols-2">
+<label class="block font-medium">Training log required<select name="requires_training_log" x-model="log" class="dsms-control mt-1 w-full"><option value="1" :disabled="type==='service'" @selected(old('requires_training_log',$package->requires_training_log??1)==1)>Yes</option><option value="0" @selected(old('requires_training_log',$package->requires_training_log??1)==0)>No</option></select></label>
+<label class="block font-medium">Duration<input type="number" min="1" max="100000" name="duration" value="{{ old('duration',$package->duration??'') }}" class="dsms-control mt-1 w-full"></label>
+<label class="block font-medium">Duration unit<select name="duration_unit" class="dsms-control mt-1 w-full"><option value="">Not applicable</option>@foreach(['hours','days','weeks','months','contacts'] as $v)<option value="{{ $v }}" @selected(old('duration_unit',$package->duration_unit??'')===$v)>{{ ucfirst($v) }}</option>@endforeach</select></label>
+<label x-show="log==='1'" class="block font-medium">Transmission<select name="transmission" :disabled="log!=='1'" class="dsms-control mt-1 w-full"><option value="">Select transmission</option>@foreach(['manual','automatic','both'] as $v)<option value="{{ $v }}" @selected(old('transmission',$package->transmission??'')===$v)>{{ ucfirst($v) }}</option>@endforeach</select></label>
+<label x-show="log==='1'" class="block font-medium">Number of lessons (optional)<input type="number" min="1" name="lesson_count" :disabled="log!=='1'" value="{{ old('lesson_count',$package->lesson_count??'') }}" class="dsms-control mt-1 w-full"></label>
+</div><h2 class="font-semibold brand-text border-t border-slate-200 pt-3">Pricing and payment conditions</h2>
+<div class="grid gap-3 md:grid-cols-2">
+@foreach(['price'=>'Standard fee ('.config('dsms.currency').')','max_discount_percentage'=>'Maximum discount allowed (%)','minimum_deposit'=>'Minimum deposit ('.config('dsms.currency').')'] as $key=>$label)<label class="block font-medium">{{ $label }}<input required type="number" step="0.01" min="0" @if($key==='max_discount_percentage') max="100" @endif name="{{ $key }}" value="{{ old($key,$package->$key??($key==='price'?'':'0')) }}" class="dsms-control mt-1 w-full"></label>@endforeach
+<label class="block font-medium">Instalments allowed<select name="allows_instalments" class="dsms-control mt-1 w-full"><option value="1" @selected(old('allows_instalments',$package->allows_instalments??1)==1)>Yes</option><option value="0" @selected(old('allows_instalments',$package->allows_instalments??1)==0)>No</option></select></label>
+<label class="block font-medium md:col-span-2">Description (optional)<textarea name="description" rows="2" class="dsms-control mt-1 w-full">{{ old('description',$package->description??'') }}</textarea></label>
+</div><button class="rounded-lg brand-fill px-4 py-2 text-white font-semibold">Save package</button> <a class="rounded-lg border border-slate-300 px-4 py-2" href="{{ route('business.packages.index') }}">Cancel</a></form>
+@endsection

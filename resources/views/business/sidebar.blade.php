@@ -8,7 +8,7 @@
             ['Dashboard','layout-dashboard','dashboard.view','business.home'],
             ['Students','graduation-cap','students.view',null],
             ['Payments','wallet','payments.view',null],
-            ['Training Packages','package','packages.view',null],
+            ['Training Packages','package','packages.view','business.packages.index'],
             ['Instructors','users','instructors.manage',null],
             ['Lessons','calendar-days','lessons.manage',null],
             ['Vehicles','car-front','vehicles.manage',null],
@@ -36,7 +36,7 @@
                 <p :class="collapsed && !drawer ? 'lg:hidden' : ''" class="mb-1 mt-3 px-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">{{ $group }}</p>
                 @foreach($visible as [$label,$name,$permission,$target])
                     @if($target)
-                        <a href="{{ route($target) }}" @if(request()->routeIs(match($target) { 'business.users.index' => 'business.users.*', 'business.branches.index' => 'business.branches.*', default => $target })) aria-current="page" @endif title="{{ $label }}" aria-label="{{ $label }}" class="nav-item {{ request()->routeIs(match($target) { 'business.users.index' => 'business.users.*', 'business.branches.index' => 'business.branches.*', default => $target }) ? 'nav-active' : '' }}"><span class="ico [&>svg]:size-full" aria-hidden="true">{!! $icon($name) !!}</span><span :class="collapsed && !drawer ? 'lg:hidden' : ''">{{ $label }}</span></a>
+                        <a href="{{ route($target) }}" @if(request()->routeIs(match($target) { 'business.users.index' => 'business.users.*', 'business.branches.index' => 'business.branches.*', 'business.packages.index' => 'business.packages.*', default => $target })) aria-current="page" @endif title="{{ $label }}" aria-label="{{ $label }}" class="nav-item {{ request()->routeIs(match($target) { 'business.users.index' => 'business.users.*', 'business.branches.index' => 'business.branches.*', 'business.packages.index' => 'business.packages.*', default => $target }) ? 'nav-active' : '' }}"><span class="ico [&>svg]:size-full" aria-hidden="true">{!! $icon($name) !!}</span><span :class="collapsed && !drawer ? 'lg:hidden' : ''">{{ $label }}</span></a>
                     @else
                         <span aria-disabled="true" title="{{ $label }} — Planned" class="nav-item opacity-75"><span class="ico [&>svg]:size-full" aria-hidden="true">{!! $icon($name) !!}</span><span :class="collapsed && !drawer ? 'lg:hidden' : ''">{{ $label }} <span class="block text-[10px] text-slate-400">Planned</span></span></span>
                     @endif

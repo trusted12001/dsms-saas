@@ -6,7 +6,7 @@
 @endphp
 <header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-slate-200 bg-white px-3 sm:px-5">
     <button type="button" @click="if (window.innerWidth >= 1024) { collapsed=!collapsed } else { drawer=!drawer }" aria-controls="sidebar" :aria-expanded="window.innerWidth >= 1024 ? !collapsed : drawer" aria-label="Toggle navigation" class="rounded p-2 hover:bg-slate-100">{!! $icon('menu') !!}</button>
-    <span class="font-medium text-slate-600">Business / {{ match(true) { request()->routeIs('business.users.*') => 'User administration', request()->routeIs('business.roles') => 'Roles & permissions', request()->routeIs('business.audit') => 'Audit history', request()->routeIs('business.administration') => 'Administration', request()->routeIs('business.branches.*') => 'Branch Management', default => 'Dashboard' } }}</span>
+    <span class="font-medium text-slate-600">Business / {{ match(true) { request()->routeIs('business.users.*') => 'User administration', request()->routeIs('business.roles') => 'Roles & permissions', request()->routeIs('business.audit') => 'Audit history', request()->routeIs('business.administration') => 'Administration', request()->routeIs('business.branches.*') => 'Branch Management', request()->routeIs('business.packages.*') => 'Training Packages', default => 'Dashboard' } }}</span>
     @php($availableBranches = \App\Support\Branches::available(auth()->user())->get())
     @php($workingBranch = \App\Support\Branches::current(auth()->user()))
     <form method="POST" action="{{ route('business.branch.select') }}" class="ml-auto flex items-center gap-1">@csrf

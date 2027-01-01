@@ -496,7 +496,7 @@ Priority: Critical
 - [x] CORE-13 – Establish Developer Workspace layout (12 tests / 105 assertions; eight browser checks passed).
 - [x] CORE-14 – Establish Administration Workspace layout.
 - [x] CORE-15 – Establish Business Workspace layout (accepted locally).
-- [ ] PKG-IMPL – Central Training Package management and audited owner-only pricing.
+- [x] PKG-IMPL – Central Training Package management and audited owner-only pricing.
 - [x] BRANCH-IMPL – Branch foundation, assignments and working-branch authorization (accepted locally; operational record integration belongs to dependent modules).
 - [ ] DISC-IMPL – Enrollment discount enforcement, snapshots and owner reporting.
 - [x] CORE-16 – Implement user management.
@@ -1036,4 +1036,14 @@ Verification: migration successful, Vite build 69 modules (1.40s), Blade cache, 
 
 Shared form standard: reuse `dsms-control` for inputs and selects, soft slate borders, rounded corners, theme-aware focus and compact density; use consistent table separators and status indicators. Branch search uses the shared asynchronous filter mechanism (250ms text debounce, immediate status filtering, ordinary GET fallback).
 
-Next: PKG-IMPL – central Training Package management under approved PKG-01–15. Enrollment and payments must enforce branch scope server-side using `Branches::requireCurrent()` for branch-dependent writes and authorized record queries for reads/updates. Those operational record integrations are not yet implemented. Production MFA, recovery, comprehensive password screening, audit retention/immutability, controlled support and unfinished-navigation filtering remain release requirements. Branch closure Git synchronization pending.
+Subsequent PKG-IMPL work is accepted (see Training Package Management closure). Enrollment and payments must enforce branch scope server-side using `Branches::requireCurrent()` for branch-dependent writes and authorized record queries for reads/updates. Those operational record integrations are not yet implemented. Production MFA, recovery, comprehensive password screening, audit retention/immutability, controlled support and unfinished-navigation filtering remain release requirements. Branch closure synchronized at `eca3c96`.
+
+## Training Package Management closure (31 December 2026)
+
+Branch Management synchronized at `eca3c96`. PKG-01–20 approved; PKG-A–F accepted locally and PKG-G documentation closure prepared. Central `training_packages` catalogue is functional at `/app/packages`, with Owner-only creation, editing, pricing and activation; Manager, Sales and Accounts see active packages read-only. Local Developer Testing Mode respects effective-role authorization. No package deletion or automatic sample data. Shared `dsms-control` styling and asynchronous search/transmission/status filters are reused.
+
+PKG-16–20: explicit training-log requirement; non-training services do not require lessons; contacts supported as a duration unit; duration optional for non-training services; historical enrollments must retain the training-log requirement. Package currency is stored per record; `DSMS_CURRENCY` defaults to NGN and mismatched stored currency blocks saves. Package creation/update audit retains before/after details; local audit excludes Developer-generated events. Enrollment snapshots, discount authorization and exact monetary calculations, deposit enforcement and training-log enforcement remain dependent work.
+
+Verification: migration `2026_12_31_140000_create_training_packages` successful; Vite build 69 modules (1.71s), Blade cache, 43 tests / 516 assertions (52.26s), clean Git diff and Composer audit, all ten browser checks confirmed. Minor nonblocking display issue: singular duration units may display plural. Test catalogue data is local only.
+
+Next: Student Registration and Enrollment, including branch-scoped access, student identity and phone-first search, immutable enrollment terms, bounded Owner/Manager discounts with reason and audit, followed by payments and instalments. Preserve effective-role authorization and revalidate branch scope on operational requests. Production safeguards remain outstanding. Package closure Git synchronization pending.
